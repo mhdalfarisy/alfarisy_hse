@@ -12,7 +12,7 @@ Hijau = APD dipakai, merah = pelanggaran, biru = pekerja.
 - **Home**: latar belakang, tujuan, dan manfaat penelitian.
 - **Deteksi**: unggah, foto, tempel, atau pilih foto contoh. Enam tahap deteksi terlihat satu per satu, lalu hasilnya bisa dilihat sebagai gambar, animasi, atau plot interaktif.
 - **Kamera Langsung**: deteksi terus-menerus dari kamera, dengan bunyi peringatan dan log pelanggaran yang bisa diunduh sebagai CSV.
-- **Hasil Uji**: perbandingan RT-DETR-L, YOLO11s, dan Faster R-CNN pada 200 foto test.
+- **Hasil Uji**: akurasi, kecepatan, dan hasil pengecekan pelanggaran YOLO11s pada 200 foto test.
 - **Arsitektur**: alur dari foto sampai hasil, contoh perhitungan, tensor, dan ekstraksi fitur.
 
 Zona kerja (pit, jalan hauling, workshop, crusher) hanya label untuk hasil dan log. Zona tidak mengubah cara model mendeteksi.
@@ -33,7 +33,7 @@ Lalu buka http://localhost:8080.
 ## Mengubah tampilan
 Setelah mengubah file di `js/` atau `css/`, jalankan `python perbarui_versi.py` sebelum commit supaya pengunjung langsung mendapat versi terbaru.
 
-## Notebook, dataset, dan model lain
-Training, evaluasi, dan perbandingan dengan RT-DETR-L dan Faster R-CNN ada di [UAS-Computer-Vision-S2](https://github.com/mhdalfarisy/UAS-Computer-Vision-S2).
+## Notebook dan dataset
+Notebook training dan evaluasi ada di [UAS-Computer-Vision-S2](https://github.com/mhdalfarisy/UAS-Computer-Vision-S2).
 
 Dataset dan foto contoh: Construction-PPE, Ultralytics.
