@@ -10,7 +10,7 @@ let nextId = 0
 const waiting = new Map()
 
 function start() {
-  worker = new Worker(new URL('./yolo-worker.js', import.meta.url), { type: 'module' })
+  worker = new Worker(new URL('./yolo-worker.js' + new URL(import.meta.url).search, import.meta.url), { type: 'module' })
   worker.onmessage = ({ data }) => {
     if ('progress' in data) return Object.assign(model, { loading: true, progress: data.progress })
     if (data.device) return Object.assign(model, { loading: false, device: data.device })

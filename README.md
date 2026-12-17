@@ -30,6 +30,9 @@ python -m http.server 8080
 ```
 Lalu buka http://localhost:8080.
 
+## Mengubah tampilan
+Setelah mengubah file di `js/` atau `css/`, jalankan `python perbarui_versi.py` sebelum commit supaya pengunjung langsung mendapat versi terbaru.
+
 ## Notebook, dataset, dan model lain
 Training, evaluasi, dan perbandingan dengan RT-DETR-L dan Faster R-CNN ada di [UAS-Computer-Vision-S2](https://github.com/mhdalfarisy/UAS-Computer-Vision-S2).
 
