@@ -1,10 +1,18 @@
-# Deteksi Alat Pelindung Diri (APD)
+# Alfarisy HSE: Deteksi APD Area Pertambangan
 
-Website untuk mengecek kelengkapan APD pekerja konstruksi dari foto atau kamera: helm, kacamata, rompi, sarung tangan, dan sepatu.
+Website untuk mengecek kelengkapan APD pekerja dari foto atau kamera: helm, kacamata, rompi, sarung tangan, dan sepatu.
 
 **Coba website:** https://mhdalfarisy.github.io/alfarisy_hse/
 
 Hijau = APD dipakai, merah = pelanggaran, biru = pekerja.
+
+## Isi website
+- **Deteksi**: unggah, foto, tempel, atau pilih foto contoh. Enam tahap deteksi terlihat satu per satu, lalu hasilnya bisa dilihat sebagai gambar, animasi, atau plot interaktif.
+- **Kamera Langsung**: deteksi terus-menerus dari kamera, dengan bunyi peringatan dan log pelanggaran yang bisa diunduh sebagai CSV.
+- **Hasil Uji**: perbandingan RT-DETR-L, YOLO11s, dan Faster R-CNN pada 200 foto test.
+- **Arsitektur**: alur dari foto sampai hasil, contoh perhitungan, tensor, dan ekstraksi fitur.
+
+Zona kerja (pit, jalan hauling, workshop, crusher) hanya label untuk hasil dan log. Zona tidak mengubah cara model mendeteksi.
 
 ## Cara kerja
 - Model YOLO11s (format ONNX) berjalan langsung di browser, jadi foto tidak dikirim ke server.

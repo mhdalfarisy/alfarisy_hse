@@ -18,22 +18,24 @@ export const ITEMS = [
 ]
 
 export const KINDS = {
-  pelanggaran: { label: 'Pelanggaran', color: '#c5221f' },
-  apd: { label: 'APD dipakai', color: '#188038' },
-  pekerja: { label: 'Pekerja', color: '#1a73e8' },
-  lain: { label: 'Lainnya', color: '#6b7280' },
+  pelanggaran: { label: 'Pelanggaran', color: '#EF4444' },
+  apd: { label: 'APD dipakai', color: '#22C55E' },
+  pekerja: { label: 'Pekerja', color: '#3B82F6' },
+  lain: { label: 'Lainnya', color: '#94A3B8' },
 }
-const RANK = Object.keys(KINDS)
+const RANK = ['pekerja', 'apd', 'pelanggaran', 'lain']
 
-const BY_CLASS = { Person: { kind: 'pekerja' }, forklift: { kind: 'lain' } }
+// short untuk label di kotak, label untuk grafik dan teks.
+const BY_CLASS = { Person: { kind: 'pekerja', short: 'pekerja', label: 'Pekerja' }, forklift: { kind: 'lain', short: 'forklift', label: 'Forklift' } }
 for (const item of ITEMS) {
-  BY_CLASS[item.key] = { kind: 'apd', item }
-  BY_CLASS[item.bad] = { kind: 'pelanggaran', item }
+  const short = item.label.toLowerCase()
+  BY_CLASS[item.key] = { kind: 'apd', item, short, label: item.name[0].toUpperCase() + item.name.slice(1) }
+  BY_CLASS[item.bad] = { kind: 'pelanggaran', item, short: 'tanpa ' + short, label: 'Tanpa ' + item.name }
 }
 export const STATUS_CLASS = { 'TIDAK PATUH': 'is-bad', PATUH: 'is-ok' }
-export const classInfo = (kelas) => BY_CLASS[kelas] ?? { kind: 'lain' }
+export const classInfo = (kelas) => BY_CLASS[kelas] ?? { kind: 'lain', short: kelas, label: kelas }
 
-/** Urutkan nama kelas: pelanggaran, APD, pekerja, lalu lainnya. */
+/** Urutkan nama kelas: pekerja, APD, pelanggaran, lalu lainnya. */
 export const byKind = (a, b) =>
   RANK.indexOf(classInfo(a).kind) - RANK.indexOf(classInfo(b).kind) || (a < b ? -1 : a > b ? 1 : 0)
 

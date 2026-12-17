@@ -1,6 +1,7 @@
 // Menjalankan YOLO11s (ONNX) di Web Worker supaya halaman tetap responsif selama deteksi.
-// Pesan masuk : { id, type: 'load' } atau { id, type: 'detect', bitmap }
-// Pesan keluar: { id, ok, result | error } dan { progress } selama model diunduh.
+// Pesan masuk : { id, bitmap }
+// Pesan keluar: { id, stage } di awal tiap tahap, { progress } selama model diunduh, { device } saat model siap,
+//               lalu { id, ok, result | error }
 
 import * as ort from '../vendor/ort/ort.webgpu.min.mjs'
 import { iou } from './rules.js'
@@ -13,15 +14,17 @@ const CLASS_NAMES = ['helmet', 'gloves', 'vest', 'boots', 'goggles', 'Person',
   'no_helmet', 'no_goggle', 'no_gloves', 'no_boots', 'forklift', 'no_vest']
 
 ort.env.wasm.wasmPaths = new URL('../vendor/ort/', import.meta.url).href
-let session = null
+let ready = null                   // janji yang selesai saat model siap
+let queue = Promise.resolve()      // satu gambar pada satu waktu
 
-self.onmessage = async ({ data: { id, type, bitmap } }) => {
-  try {
-    const result = type === 'load' ? await load() : await detect(bitmap)
-    self.postMessage({ id, ok: true, result })
-  } catch (err) {
-    self.postMessage({ id, ok: false, error: err.message })
-  }
+self.onmessage = ({ data: { id, bitmap } }) => {
+  queue = queue.then(async () => {
+    try {
+      self.postMessage({ id, ok: true, result: await detect(bitmap, (stage) => self.postMessage({ id, stage })) })
+    } catch (err) {
+      self.postMessage({ id, ok: false, error: err.message })
+    }
+  })
 }
 
 async function load() {
@@ -30,9 +33,10 @@ async function load() {
   const gpu = await navigator.gpu?.requestAdapter().catch(() => null)
   for (const ep of gpu ? ['webgpu', 'wasm'] : ['wasm']) {
     try {
-      session = await ort.InferenceSession.create(bytes, { executionProviders: [ep] })
-      await run(new Float32Array(3 * SIZE * SIZE))     // pemanasan
-      return ep === 'webgpu' ? 'GPU' : 'CPU'
+      const session = await ort.InferenceSession.create(bytes, { executionProviders: [ep] })
+      await run(session, new Float32Array(3 * SIZE * SIZE))     // pemanasan
+      self.postMessage({ device: ep === 'webgpu' ? 'GPU' : 'CPU' })
+      return session
     } catch (err) {
       console.warn(`Mesin ${ep} gagal`, err)
     }
@@ -40,17 +44,28 @@ async function load() {
   throw new Error('Browser ini tidak bisa menjalankan model. Coba Chrome atau Edge versi terbaru.')
 }
 
-async function run(input) {
+async function run(session, input) {
   const out = await session.run({ [session.inputNames[0]]: new ort.Tensor('float32', input, [1, 3, SIZE, SIZE]) })
   return out[session.outputNames[0]]
 }
 
-async function detect(bitmap) {
-  const start = performance.now()
+async function detect(bitmap, onStage) {
+  onStage('pra')
+  let start = performance.now()
   const { tensor, scale, padX, padY } = letterbox(bitmap)
-  const detections = decode(await run(tensor), scale, padX, padY, bitmap)
+  let ms = performance.now() - start
+
+  onStage('inferensi')
+  ready ??= load().catch((err) => { ready = null; throw err })
+  const session = await ready
+  start = performance.now()        // waktu unduh model tidak dihitung sebagai latensi
+  const output = await run(session, tensor)
+
+  onStage('pasca')
+  const detections = decode(output, scale, padX, padY, bitmap)
   bitmap.close()
-  return { ms: performance.now() - start, detections }
+  ms += performance.now() - start
+  return { ms, detections }
 }
 
 async function download(url, onProgress) {
