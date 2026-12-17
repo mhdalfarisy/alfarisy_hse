@@ -1,6 +1,6 @@
 # Deteksi APD Area Pertambangan
 
-Muhammad Al farisy - 251012000019 (Digital Analytic Engineer)
+Muhammad Al farisy - 251012000019 (S-2 Magister Teknik Informatika Universitas Pamulang)
 
 Website untuk mengecek kelengkapan APD pekerja dari foto atau kamera: helm, kacamata, rompi, sarung tangan, dan sepatu.
 

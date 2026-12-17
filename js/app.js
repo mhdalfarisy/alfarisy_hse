@@ -30,7 +30,7 @@ const App = {
   },
   template: `
     <header class="top"><div class="wrap">
-      <a class="brand" href="#home"><span><icon name="pick"/></span><b>Muhammad Al farisy - 251012000019 <em>(Digital Analytic Engineer)</em><small>Deteksi APD · Area Pertambangan</small></b></a>
+      <a class="brand" href="#home"><span><icon name="pick"/></span><b>Muhammad Al farisy - 251012000019 <em>(S-2 Magister Teknik Informatika Universitas Pamulang)</em><small>Deteksi APD · Area Pertambangan</small></b></a>
       <nav aria-label="Menu utama"><a v-for="p in PAGES" :key="p.hash" :href="p.hash" :aria-current="p.hash === page ? 'page' : null">{{ p.label }}</a></nav>
     </div></header>
     <main class="wrap">

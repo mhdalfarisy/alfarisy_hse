@@ -46,7 +46,7 @@ mark { background: none; color: var(--yellow-2); }
 .brand > span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--yellow); color: var(--page); }
 .brand .icon { width: 24px; height: 24px; }
 .brand b { font: 700 18px/1.25 var(--head); letter-spacing: .2px; }
-.brand em { font: 500 14px Inter, sans-serif; letter-spacing: 0; color: var(--soft); }
+.brand em { display: block; font: 500 13px/1.4 Inter, sans-serif; letter-spacing: 0; color: var(--soft); }
 .brand small { display: block; font: 400 12px/1.4 Inter, sans-serif; letter-spacing: 0; color: #93A1AD; }
 .top nav { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .top nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 9px; font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none; color: var(--soft); }
@@ -431,7 +431,7 @@ pre sup { font-size: 10px; line-height: 0; }
   .top nav a { padding: 0 5px; font-size: 12px; }
   .brand { align-items: flex-start; }
   .brand b { font-size: 16px; }
-  .brand em { display: block; font-size: 13px; }
+  .brand em { font-size: 12px; }
   .bar { grid-template-columns: 120px minmax(0, 1fr) 24px; font-size: 13px; }
   .figure { padding: 12px 14px; }
   .flow, .group--model > div { grid-template-columns: minmax(0, 1fr); gap: 32px; }
