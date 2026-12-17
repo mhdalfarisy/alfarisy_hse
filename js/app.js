@@ -5,9 +5,11 @@ import { ArchitectureView } from './arsitektur.js'
 import { Icon } from './components.js'
 import { DetectView } from './deteksi.js'
 import { ResultsView } from './hasiluji.js'
+import { HomeView } from './home.js'
 import { CameraView } from './kamera.js'
 
 const PAGES = [
+  { hash: '#home', label: 'Home', view: HomeView },
   { hash: '#deteksi', label: 'Deteksi', view: DetectView },
   { hash: '#kamera', label: 'Kamera Langsung', view: CameraView },
   { hash: '#hasil', label: 'Hasil Uji', view: ResultsView },
@@ -28,12 +30,12 @@ const App = {
   },
   template: `
     <header class="top"><div class="wrap">
-      <a class="brand" href="#deteksi"><span><icon name="pick"/></span><b>Alfarisy HSE<small>Deteksi APD · Area Pertambangan</small></b></a>
+      <a class="brand" href="#home"><span><icon name="pick"/></span><b>Muhammad Al farisy - 251012000019 <em>(Digital Analytic Engineer)</em><small>Deteksi APD · Area Pertambangan</small></b></a>
       <nav aria-label="Menu utama"><a v-for="p in PAGES" :key="p.hash" :href="p.hash" :aria-current="p.hash === page ? 'page' : null">{{ p.label }}</a></nav>
     </div></header>
     <main class="wrap">
       <keep-alive><component :is="views[page]" :key="page"/></keep-alive>
-      <footer><span>© 2026 Muhammad Al Farisy · Digital Analytic Engineer</span><span>Model berjalan di browser Anda. Hasil deteksi adalah alat bantu, bukan pengganti inspeksi K3 tambang oleh pengawas.</span></footer>
+      <footer><span>© 2026 Muhammad Al farisy · Digital Analytic Engineer</span><span>Model berjalan di browser Anda. Hasil deteksi adalah alat bantu, bukan pengganti inspeksi K3 tambang oleh pengawas.</span></footer>
     </main>`,
 }
 

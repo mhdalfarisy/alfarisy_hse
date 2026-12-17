@@ -1,4 +1,6 @@
-# Alfarisy HSE: Deteksi APD Area Pertambangan
+# Deteksi APD Area Pertambangan
+
+Muhammad Al farisy - 251012000019 (Digital Analytic Engineer)
 
 Website untuk mengecek kelengkapan APD pekerja dari foto atau kamera: helm, kacamata, rompi, sarung tangan, dan sepatu.
 
@@ -7,6 +9,7 @@ Website untuk mengecek kelengkapan APD pekerja dari foto atau kamera: helm, kaca
 Hijau = APD dipakai, merah = pelanggaran, biru = pekerja.
 
 ## Isi website
+- **Home**: latar belakang, tujuan, dan manfaat penelitian.
 - **Deteksi**: unggah, foto, tempel, atau pilih foto contoh. Enam tahap deteksi terlihat satu per satu, lalu hasilnya bisa dilihat sebagai gambar, animasi, atau plot interaktif.
 - **Kamera Langsung**: deteksi terus-menerus dari kamera, dengan bunyi peringatan dan log pelanggaran yang bisa diunduh sebagai CSV.
 - **Hasil Uji**: perbandingan RT-DETR-L, YOLO11s, dan Faster R-CNN pada 200 foto test.

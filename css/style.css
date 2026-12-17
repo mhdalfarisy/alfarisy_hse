@@ -46,6 +46,7 @@ mark { background: none; color: var(--yellow-2); }
 .brand > span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--yellow); color: var(--page); }
 .brand .icon { width: 24px; height: 24px; }
 .brand b { font: 700 18px/1.25 var(--head); letter-spacing: .2px; }
+.brand em { font: 500 14px Inter, sans-serif; letter-spacing: 0; color: var(--soft); }
 .brand small { display: block; font: 400 12px/1.4 Inter, sans-serif; letter-spacing: 0; color: #93A1AD; }
 .top nav { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .top nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 9px; font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none; color: var(--soft); }
@@ -278,6 +279,27 @@ input[type='range']::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .ap__class p { display: flex; align-items: center; gap: 8px; font: 500 11px/1.4 var(--mono); color: var(--soft); }
 .ap__class i { height: 8px; border-radius: 99px; }
 
+/* Home */
+a.btn { text-decoration: none; }
+.btn--tall { min-height: 52px; border-radius: 12px; }
+.background { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: 32px; }
+.background__text { display: grid; gap: 14px; line-height: 1.7; color: var(--soft); }
+.background__text b { font-weight: 600; color: var(--text); }
+.cases { margin: 0; }
+.cases__row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 62px; align-items: center; gap: 12px; font: 500 13px var(--mono); }
+.cases__row small { display: block; font: 400 11px/1.3 Inter, sans-serif; }
+.cases__row i { height: 18px; border-radius: 4px; background: var(--track); }
+.cases__row b { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--yellow); }
+.cases__row .is-partial { background: repeating-linear-gradient(135deg, var(--yellow) 0 6px, #A87F10 6px 12px); }
+.cases__row em { text-align: right; }
+.goals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.goals i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); color: var(--page); font: 700 16px var(--head); }
+.goals li, .benefits .card { gap: 10px; }
+.goals p, .benefits p { font-size: 14px; line-height: 1.6; color: var(--soft); }
+.sources { padding: 16px 20px; font-size: 14px; }
+.sources summary { font: 600 16px var(--head); cursor: pointer; }
+.sources ul { display: grid; gap: 10px; padding-top: 14px; color: var(--soft); overflow-wrap: anywhere; }
+
 /* Arsitektur */
 .big { font-size: 28px; font-weight: 700; }
 .arch { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -378,7 +400,7 @@ pre sup { font-size: 10px; line-height: 0; }
   .progress__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .samples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ap, .goals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; }
   .node--3::after, .node--3::before, .node--5::before { content: none; }
   .group--model, .group--rules { grid-column: 1 / -1; margin: 0; }
@@ -394,7 +416,7 @@ pre sup { font-size: 10px; line-height: 0; }
   .top nav a { flex: 1 0 auto; justify-content: center; padding: 0 8px; font-size: 13px; }
   .hero { padding: 24px 20px; }
   .hero > svg { width: 100%; }
-  .split, .halves, .models, .tensor { grid-template-columns: minmax(0, 1fr); }
+  .split, .halves, .models, .tensor, .background { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .dims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .media-empty { min-height: 240px; }
@@ -404,7 +426,12 @@ pre sup { font-size: 10px; line-height: 0; }
 }
 @media (max-width: 560px) {
   .progress__steps, .samples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ap { grid-template-columns: minmax(0, 1fr); }
+  .ap, .goals { grid-template-columns: minmax(0, 1fr); }
+  .top nav { flex-wrap: wrap; }
+  .top nav a { padding: 0 5px; font-size: 12px; }
+  .brand { align-items: flex-start; }
+  .brand b { font-size: 16px; }
+  .brand em { display: block; font-size: 13px; }
   .bar { grid-template-columns: 120px minmax(0, 1fr) 24px; font-size: 13px; }
   .figure { padding: 12px 14px; }
   .flow, .group--model > div { grid-template-columns: minmax(0, 1fr); gap: 32px; }
