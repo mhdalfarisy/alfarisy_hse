@@ -35,7 +35,7 @@ const App = {
     </div></header>
     <main class="wrap">
       <keep-alive><component :is="views[page]" :key="page"/></keep-alive>
-      <footer><span>© 2026 Muhammad Al farisy · Digital Analytic Engineer</span><span>Model berjalan di browser Anda. Hasil deteksi adalah alat bantu, bukan pengganti inspeksi K3 tambang oleh pengawas.</span></footer>
+      <footer><span>© 2026 Muhammad Al farisy · S-2 Magister Teknik Informatika Universitas Pamulang</span><span>Model berjalan di browser Anda. Hasil deteksi adalah alat bantu, bukan pengganti inspeksi K3 tambang oleh pengawas.</span></footer>
     </main>`,
 }
 

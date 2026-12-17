@@ -296,6 +296,8 @@ a.btn { text-decoration: none; }
 .goals i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); color: var(--page); font: 700 16px var(--head); }
 .goals li, .benefits .card { gap: 10px; }
 .goals p, .benefits p { font-size: 14px; line-height: 1.6; color: var(--soft); }
+.reasons .box { gap: 8px; }
+.reasons .box > b { font: 700 28px var(--head); color: var(--yellow); }
 .sources { padding: 16px 20px; font-size: 14px; }
 .sources summary { font: 600 16px var(--head); cursor: pointer; }
 .sources ul { display: grid; gap: 10px; padding-top: 14px; color: var(--soft); overflow-wrap: anywhere; }
