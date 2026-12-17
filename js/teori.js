@@ -43,10 +43,10 @@ const LAYERS = [
   ['C3k2', '12', '40×40×256', 443776, 'Meleburkan hasil gabungan menjadi fitur P4 yang lebih kaya.'],
   ['Upsample', '13', '80×80×256', 0, 'Memperbesar lagi supaya bisa digabung dengan P3.'],
   ['Concat', '14 dan 4', '80×80×512', 0, 'Menumpuk konteks dengan detail halus dari P3.'],
-  ['C3k2', '15', '80×80×128', 127680, 'Fitur akhir untuk objek kecil, misalnya kacamata dan sarung tangan. Dikirim ke Head.'],
+  ['C3k2', '15', '80×80×128', 127680, 'Fitur akhir untuk objek kecil, misalnya helm, kacamata, dan sarung tangan. Dikirim ke Head.'],
   ['Conv', '16', '40×40×128', 147712, 'Mulai jalur bawah ke atas: peta fitur diperkecil lagi sambil membawa detail letak.'],
   ['Concat', '17 dan 13', '40×40×384', 0, 'Menumpuk detail letak dengan fitur P4 dari layer 13.'],
-  ['C3k2', '18', '40×40×256', 345472, 'Fitur akhir untuk objek sedang, misalnya helm dan rompi dari jarak menengah. Dikirim ke Head.'],
+  ['C3k2', '18', '40×40×256', 345472, 'Fitur akhir untuk objek sedang, misalnya rompi dan sepatu. Dikirim ke Head.'],
   ['Conv', '19', '20×20×256', 590336, 'Memperkecil peta fitur ke skala P5.'],
   ['Concat', '20 dan 10', '20×20×768', 0, 'Menumpuk detail letak dengan fitur P5 dari backbone.'],
   ['C3k2', '21', '20×20×512', 1511424, 'Fitur akhir untuk objek besar, misalnya pekerja yang dekat kamera. Dikirim ke Head.'],
@@ -102,6 +102,41 @@ const SKIPS = [
 const OUTS = [across(1, 3, 4), across(2, 3, 8), across(2, 3, 11)]
 const HEADS = [[0, 'Backbone', 0], [1, 'Neck · FPN (naik)', 1], [2, 'Neck · PAN (turun)', 1], [3, 'Head', 2]].map(([col, text, part]) => ({ x: mid(col), text, color: PARTS[part].color }))
 
+// Gambar contoh dibuat dari keluaran layer model ini untuk samples/contoh-3.jpg (confidence 0,25, NMS IoU 0,7).
+// [file, judul, ukuran, penjelasan]
+const BACKBONE = [
+  ['foto', 'Foto masuk', '640×360 + padding', 'Tiga pekerja. Yang di tengah tidak memakai helm.'],
+  ['backbone-tepi', 'Garis tepi', 'Layer 0 · 320×320', 'Filter ini menyala di pinggir badan, alat, dan batu.'],
+  ['backbone-warna', 'Warna', 'Layer 0 · 320×320', 'Filter lain menyala di rompi kuning. Rompi oranye tetap redup.'],
+  ['backbone-p3', 'Potongan objek (P3)', 'Layer 4 · 80×80', 'Mulai menyala di kepala dan tangan, tetapi masih banyak bercak lain.'],
+  ['backbone-p4', 'Bagian badan (P4)', 'Layer 6 · 40×40', 'Menyala di badan dan lengan pekerja. Latar belakang mulai diabaikan.'],
+  ['backbone-p5', 'Pekerja utuh (P5)', 'Layer 10 · 20×20', 'Tinggal tiga titik panas, satu untuk tiap pekerja. Posisinya benar, tetapi gambarnya kasar.'],
+]
+const FUSION = [
+  ['backbone-p5', 'Konteks dari P5', 'Layer 10 · 20×20', 'Tahu di mana pekerjanya, tetapi kasar.'],
+  ['backbone-p3', 'Detail dari P3', 'Layer 4 · 80×80', 'Halus, tetapi belum tahu mana yang penting.'],
+  ['neck-p3', 'Setelah digabung', 'Layer 16 · 80×80', 'Halus dan tepat: yang paling menyala adalah kepala dan tangan ketiga pekerja.'],
+]
+const NECK_OUT = [
+  ['neck-p3', 'Objek kecil (P3)', 'Layer 16 · 80×80', 'Menyorot kepala dan tangan.'],
+  ['neck-p4', 'Objek sedang (P4)', 'Layer 19 · 40×40', 'Menyorot sepatu.'],
+  ['neck-p5', 'Objek besar (P5)', 'Layer 22 · 20×20', 'Menyorot badan pekerja secara utuh.'],
+]
+const HEAD_OUT = [
+  ['head-p3', 'Grid 80×80', '11 objek', 'Benda kecil: helm, kacamata, dan sarung tangan.'],
+  ['head-p4', 'Grid 40×40', '10 objek', 'Rompi, sepatu, dan kepala tanpa helm (merah).'],
+  ['head-p5', 'Grid 20×20', '3 objek', 'Ketiga pekerja.'],
+]
+const NMS_OUT = [
+  ['head-sebelum', 'Sebelum NMS', '222 kotak', 'Satu objek ditebak oleh banyak sel, jadi kotaknya bertumpuk.'],
+  ['head-sesudah', 'Setelah NMS', '24 kotak', 'Tersisa satu kotak terbaik untuk tiap objek, termasuk satu pelanggaran: tanpa helm.'],
+]
+const EXAMPLES = [
+  { part: 0, title: 'Backbone: dari garis menjadi pekerja', text: 'Dari gambar pertama sampai terakhir, peta makin kecil sehingga kotak-kotaknya makin besar. Yang dikenali pun berubah, dari garis dan warna menjadi pekerja utuh.', rows: [{ items: BACKBONE, cols: 3 }] },
+  { part: 1, title: 'Neck: menggabungkan konteks dan detail', text: 'P5 tahu letak pekerja tetapi kasar, sedangkan P3 halus tetapi ramai. Neck menggabungkan keduanya, juga dengan P4.', rows: [{ items: FUSION, cols: 3, signs: ['+', '='] }, { head: 'Hasil Neck: tiga peta untuk tiga ukuran objek', items: NECK_OUT, cols: 3 }] },
+  { part: 2, title: 'Head: menebak kotak dan kelas', text: 'Tiap peta menebak objek dengan ukuran yang cocok. Sel kuning adalah sel yang menebak objek dengan skor minimal 0,25.', rows: [{ items: HEAD_OUT, cols: 3 }, { head: 'Terakhir, kotak ganda dibuang', items: NMS_OUT, cols: 2, signs: ['→'] }] },
+].map((e) => ({ ...e, ...PARTS[e.part], title: e.title, text: e.text }))
+
 // Contoh DFL: peluang jarak 3, 4, dan 5 sel.
 const DFL = [[2, 0], [3, 0.2], [4, 0.7], [5, 0.1], [6, 0]]
 const LOSSES = [
@@ -133,7 +168,7 @@ export const TheoryView = {
       return { ...l, params: l.params ? num(l.params) : 'Tidak ada', block: BLOCKS[l.type], group: PARTS[l.part] }
     })
     const step = (by) => { at.value = (at.value + by + LAYERS.length) % LAYERS.length }
-    return { CONCEPT, COMPARE, HISTORY, PARTS, BLOCK_CARDS, NODES, LINES, SKIPS, OUTS, HEADS, DFL, LOSSES, STRENGTHS, LIMITS, SOURCES, W, H, TOTAL: num(TOTAL), COUNT: LAYERS.length, at, layer, step }
+    return { CONCEPT, COMPARE, HISTORY, PARTS, EXAMPLES, BLOCK_CARDS, NODES, LINES, SKIPS, OUTS, HEADS, DFL, LOSSES, STRENGTHS, LIMITS, SOURCES, W, H, TOTAL: num(TOTAL), COUNT: LAYERS.length, at, layer, step }
   },
   template: `
     <hero eyebrow="Teori YOLO · YOLO11s" title="Apa itu YOLO dan bagaimana cara kerjanya?"
@@ -183,6 +218,20 @@ export const TheoryView = {
         <div class="net__facts"><div class="io"><span>Masukan dari</span>{{ /^\\d/.test(layer.from) ? 'Layer ' + layer.from : layer.from }}</div><div class="io"><span>Keluaran</span>{{ layer.out }}</div><div class="io"><span>Parameter</span>{{ layer.params }}</div></div>
         <div class="net__inside"><b>Di dalam blok {{ layer.type }}</b><ol class="chain"><li v-for="c in layer.block.chain" :key="c">{{ c }}</li></ol><p>{{ layer.block.text }}</p></div>
       </article>
+    </section>
+
+    <section class="card card--stack lesson" aria-labelledby="contoh">
+      <header><span class="eyebrow">Contoh nyata</span><h2 id="contoh" class="big">Satu foto melewati Backbone, Neck, dan Head</h2>
+        <p>Gambar di bawah bukan ilustrasi. Foto ini dijalankan lewat model YOLO11s hasil training, lalu isi tiap layernya diambil.</p>
+        <p class="heatkey"><span>Tidak menyala</span><i aria-hidden="true"></i><span>Menyala kuat</span></p></header>
+      <article v-for="e in EXAMPLES" :key="e.name" class="box shots" :style="{ '--c': e.color, borderTop: '3px solid ' + e.color }">
+        <h3>{{ e.title }}</h3><p>{{ e.text }}</p>
+        <template v-for="(r, n) in e.rows" :key="n"><h4 v-if="r.head">{{ r.head }}</h4>
+          <div class="shots__row" :class="['shots__row--' + r.cols, { 'has-signs': r.signs }]"><figure v-for="(s, i) in r.items" :key="s[0]">
+            <a :href="'img/teori/' + s[0] + '.jpg'" target="_blank" rel="noopener" :aria-label="'Perbesar gambar ' + s[1]"><img :src="'img/teori/' + s[0] + '.jpg'" width="640" height="360" loading="lazy" :alt="s[1] + '. ' + s[3]"></a>
+            <figcaption><b>{{ s[1] }}</b><code>{{ s[2] }}</code><span>{{ s[3] }}</span></figcaption><em v-if="r.signs && r.signs[i]" aria-hidden="true">{{ r.signs[i] }}</em></figure></div></template>
+      </article>
+      <p class="muted">Tiap layer punya puluhan sampai ratusan peta fitur. Yang ditampilkan adalah satu peta yang paling mudah dibaca dari tiap layer. Klik gambar untuk memperbesar.</p>
     </section>
 
     <section class="card card--stack lesson" aria-labelledby="blok">

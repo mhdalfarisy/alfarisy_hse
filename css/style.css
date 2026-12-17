@@ -439,6 +439,24 @@ pre sup { font-size: 10px; line-height: 0; }
 .net__facts span { color: var(--faint); }
 .net__inside { display: grid; gap: 12px; font-size: 14px; line-height: 1.6; color: var(--soft); }
 .net__inside b { font-weight: 600; color: var(--text); }
+/* Gambar contoh isi layer */
+.heatkey { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.heatkey i { width: 160px; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #0D0823, #50125A, #A0285F, #E15532, #FAA01E, #FCF0A0); }
+.shots { gap: 16px; }
+.shots h3 { color: var(--c); }
+.shots h4 { margin: 8px 0 0; font: 600 16px var(--head); }
+.shots__row { display: grid; gap: 20px; }
+.shots__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shots__row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shots__row.has-signs { column-gap: 44px; }
+.shots figure { position: relative; display: grid; align-content: start; gap: 10px; margin: 0; }
+.shots a { display: block; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line-2); border-radius: 10px; }
+.shots a:hover img { border-color: var(--c); }
+.shots figcaption { display: grid; gap: 2px; font-size: 14px; line-height: 21px; color: var(--soft); }
+.shots figcaption b { font-weight: 600; color: var(--text); }
+.shots figcaption code { font-size: 12px; color: var(--c); }
+.shots figure > em { position: absolute; left: 100%; top: 0; display: grid; place-items: center; width: 44px; aspect-ratio: 44 / 180; max-height: 180px; font: 700 26px var(--head); color: var(--c); }
 .chain { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .chain li { position: relative; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--card); font-size: 13px; line-height: 20px; color: var(--text); }
 .chain li:not(:last-child)::after { content: '→'; position: absolute; left: calc(100% + 1px); top: 6px; width: 28px; text-align: center; color: var(--faint); }
@@ -471,6 +489,8 @@ pre sup { font-size: 10px; line-height: 0; }
 @media (max-width: 860px) {
   .papers li { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
   .net__facts { grid-template-columns: minmax(0, 1fr); }
+  .shots__row--3, .shots__row--2 { grid-template-columns: minmax(0, 1fr); }
+  .shots figure > em { position: static; width: 100%; aspect-ratio: auto; }
   .compare th, .compare td, .compare caption { padding-inline: 16px; }
   .wrap { padding-inline: 16px; }
   main { gap: 24px; padding-block: 20px 40px !important; }
