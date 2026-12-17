@@ -16,6 +16,14 @@
 <body>
   <div id="app"></div>
   <noscript>Halaman ini membutuhkan JavaScript.</noscript>
-  <script type="module" src="js/app.js?v=ea110dd6eb"></script>
+  <script>
+    // Server kadang gagal mengirim satu file, dan halaman jadi kosong. Coba muat ulang, paling banyak 3 kali.
+    function muatUlang() {
+      const n = +(sessionStorage.getItem('muat-ulang') || 0)
+      if (n < 3) { sessionStorage.setItem('muat-ulang', n + 1); setTimeout(() => location.reload(), 800 * (n + 1)) }
+      else { sessionStorage.removeItem('muat-ulang'); document.getElementById('app').textContent = 'Halaman gagal dimuat. Periksa koneksi internet, lalu muat ulang halaman ini.' }
+    }
+  </script>
+  <script type="module" src="js/app.js?v=ea110dd6eb" onload="sessionStorage.removeItem('muat-ulang')" onerror="muatUlang()"></script>
 </body>
 </html>
