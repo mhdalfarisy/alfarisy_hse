@@ -35,11 +35,12 @@ const PAPERS = [
   ['Imam dkk., 2024', 'IEEE Access', 'Tambang bawah tanah', 'Memakai YOLO untuk helm, rompi, sarung tangan, dan sepatu di tambang Draa Sfar, Maroko.', 'https://doi.org/10.1109/ACCESS.2024.3470558'],
 ]
 
+// [tujuan, penjelasan, rumusan masalah]
 const GOALS = [
-  ['Mengukur akurasi', 'Mengukur akurasi YOLO11s dalam mendeteksi APD dengan metrik standar COCO (mAP), Precision, Recall, dan F1.'],
-  ['Mengukur efisiensi', 'Mengukur efisiensi komputasi YOLO11s: jumlah parameter, GFLOPs, ukuran file, latensi, dan FPS.'],
-  ['Menguji pengecekan kepatuhan', 'Mengevaluasi kemampuan YOLO11s dalam menandai gambar yang berisi pelanggaran APD.'],
-  ['Memberi rekomendasi', 'Memberikan rekomendasi penerapan YOLO11s sesuai kelebihan dan keterbatasannya di lapangan.'],
+  ['Mengukur akurasi', 'Mengukur akurasi YOLO11s dalam mendeteksi APD dengan metrik standar COCO (mAP), Precision, Recall, dan F1.', 'Seberapa akurat YOLO11s mengenali APD dan pelanggarannya?'],
+  ['Mengukur efisiensi', 'Mengukur efisiensi komputasi YOLO11s: jumlah parameter, GFLOPs, ukuran file, latensi, dan FPS.', 'Apakah YOLO11s cukup ringan dan cepat untuk pemantauan langsung?'],
+  ['Menguji pengecekan kepatuhan', 'Mengevaluasi kemampuan YOLO11s dalam menandai gambar yang berisi pelanggaran APD.', 'Berapa banyak foto pelanggaran yang tertangkap, lolos, dan salah ditandai?'],
+  ['Memberi rekomendasi', 'Memberikan rekomendasi penerapan YOLO11s sesuai kelebihan dan keterbatasannya di lapangan.', 'Di kondisi apa YOLO11s layak dipakai, dan apa batasnya?'],
 ]
 const BENEFITS = [
   ['#4ADE80', 'Bagi pengelola proyek dan petugas K3', 'Hasil penelitian dapat menjadi dasar pertimbangan memakai YOLO11s untuk sistem pemantauan APD otomatis.'],
@@ -93,6 +94,7 @@ export const HomeView = {
       <header><span class="eyebrow">Dasar penelitian dari jurnal</span><h2 id="hse" class="big">Mengapa ini penting untuk HSE?</h2>
         <p>APD berkaitan dengan risiko cedera yang lebih rendah, tetapi masih sering tidak dipakai. Pengawasan berkaitan dengan kepatuhan yang lebih baik, sedangkan petugas tidak bisa melihat semua area sekaligus. Di sinilah deteksi otomatis membantu.</p></header>
       <div class="models reasons"><div v-for="e in EVIDENCE" :key="e[1]" class="box"><b>{{ e[0] }}</b><h3>{{ e[1] }}</h3><p>{{ e[2] }}</p><small><a :href="e[4]" target="_blank" rel="noopener">{{ e[3] }}</a></small></div></div>
+      <p class="muted"><b>Odds</b> adalah perbandingan peluang terjadi dengan peluang tidak terjadi, dan AOR adalah perbandingan odds setelah faktor lain diperhitungkan. Jadi odds 58% lebih rendah tidak sama dengan risiko turun 58%.</p>
       <p class="muted">YOLO membantu menemukan pelanggaran lebih cepat. Penelitian ini tidak mengukur penurunan angka kecelakaan, dan tindak lanjut di lapangan tetap dilakukan petugas HSE.</p>
     </section>
 
@@ -106,8 +108,8 @@ export const HomeView = {
     </section>
 
     <section class="block" aria-labelledby="tujuan">
-      <header class="block__head"><div><span class="eyebrow">Tujuan penelitian</span><h2 id="tujuan" class="big">Apa yang ingin dicapai?</h2></div></header>
-      <ol class="goals"><li v-for="(g, i) in GOALS" :key="g[0]" class="card card--stack"><i>{{ i + 1 }}</i><h3>{{ g[0] }}</h3><p>{{ g[1] }}</p></li></ol>
+      <header class="block__head"><div><span class="eyebrow">Rumusan masalah dan tujuan</span><h2 id="tujuan" class="big">Apa yang ingin dijawab?</h2></div><a href="#hasil">Lihat jawabannya di kesimpulan</a></header>
+      <ol class="goals"><li v-for="(g, i) in GOALS" :key="g[0]" class="card card--stack"><i>{{ i + 1 }}</i><h3>{{ g[2] }}</h3><p><b>Tujuan:</b> {{ g[1] }}</p></li></ol>
     </section>
 
     <section class="block" aria-labelledby="manfaat">

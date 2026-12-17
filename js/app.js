@@ -8,10 +8,12 @@ import { ResultsView } from './hasiluji.js'
 import { HomeView } from './home.js'
 import { CameraView } from './kamera.js'
 import { TheoryView } from './teori.js'
+import { TrainingView } from './training.js'
 
 const PAGES = [
   { hash: '#home', label: 'Home', view: HomeView },
   { hash: '#teori', label: 'Teori YOLO', view: TheoryView },
+  { hash: '#training', label: 'Data & Training', view: TrainingView },
   { hash: '#deteksi', label: 'Deteksi', view: DetectView },
   { hash: '#kamera', label: 'Kamera Langsung', view: CameraView },
   { hash: '#hasil', label: 'Hasil Uji', view: ResultsView },

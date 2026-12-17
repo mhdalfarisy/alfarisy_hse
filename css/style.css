@@ -473,6 +473,59 @@ pre sup { font-size: 10px; line-height: 0; }
 .points li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 .points--bad li::before { background: var(--bad); }
 
+/* Data & Training, Hasil Uji */
+.is-yellow { color: var(--yellow); }
+.dims--three .box { gap: 6px; }
+.dims--three .box > b { font: 700 40px/1.2 var(--head); }
+.terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; margin: 0; }
+.terms dt { font: 600 16px/1.4 var(--head); color: var(--yellow-2); }
+.terms dd { margin: 2px 0 0; font-size: 14px; line-height: 1.6; color: var(--soft); }
+.compare .is-soft { color: var(--soft) !important; }
+.compare code { white-space: nowrap; }
+.points b, .goals p b { font-weight: 600; color: var(--text); }
+.numbered li b.is-inline { display: inline; }
+.spread td:nth-child(2) { width: 45%; min-width: 160px; }
+.spread td > i { display: block; height: 14px; border-radius: 0 4px 4px 0; }
+.spread th, .spread td { padding-block: 9px; }
+.table .is-total { color: var(--text); }
+.mosaic { margin: 0; align-content: center; }
+.plot { position: relative; touch-action: pan-y; }
+.plot svg { display: block; width: 100%; }
+.plot text { font: 500 12px var(--mono); fill: var(--faint); }
+.plot__grid { stroke: var(--line); fill: none; }
+.plot__line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.plot__cursor { stroke: var(--faint); fill: none; }
+.plot circle { stroke: var(--page); stroke-width: 2; }
+.plot__tip { position: absolute; top: 8px; display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--card); font-size: 13px; white-space: nowrap; color: var(--text-2); pointer-events: none; }
+.plot__tip i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; }
+.plot__tip em { margin-left: 8px; font-family: var(--mono); color: var(--text); }
+.numbers summary { font-size: 14px; color: var(--yellow-2); cursor: pointer; }
+.numbers .table-wrap { margin-top: 10px; }
+.numbers .table th, .numbers .table td { padding: 8px 12px; }
+.quad { display: grid; align-content: start; }
+.quad table { min-width: 0; }
+.quad td b { display: block; font: 700 32px/1.2 var(--head); }
+.compare.quad tbody td { color: var(--soft); }
+.sums li { grid-template-columns: minmax(0, 1fr) auto; }
+.sums b { display: block; font-weight: 600; color: var(--text); }
+.sums code { color: var(--soft); }
+.sums em { align-self: center; font: 700 22px var(--head); color: var(--yellow-2); }
+.sums p { grid-column: 1 / -1; }
+.sizes { display: grid; grid-template-columns: 48px minmax(0, 1fr) 40px 96px; align-items: center; gap: 12px; white-space: nowrap; font: 500 13px var(--mono); }
+.sizes i { height: 14px; border-radius: 0 4px 4px 0; background: var(--track); }
+.sizes b { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.sizes em { text-align: right; color: var(--text); }
+.sizes small { font-size: 12px; text-align: right; }
+.matrix-table { width: 100%; min-width: 940px; border-collapse: separate; border-spacing: 2px; font: 500 12px var(--mono); }
+.matrix-table th { padding: 6px 8px; font-weight: 500; text-align: left; white-space: nowrap; color: var(--text-2); }
+.matrix-table .is-bad { color: var(--bad); }
+.matrix-table thead th { vertical-align: bottom; }
+.matrix-table thead th + th { text-align: center; }
+.matrix-table thead span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; }
+.matrix-table tbody th { width: 130px; }
+.matrix-table td { width: 7%; height: 34px; border-radius: 4px; background: var(--page); text-align: center; color: var(--text); }
+.matrix-table .is-hit { font-weight: 700; }
+
 /* Layar sedang */
 @media (max-width: 1180px) {
   .split { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
@@ -488,6 +541,11 @@ pre sup { font-size: 10px; line-height: 0; }
 }
 @media (max-width: 860px) {
   .papers li { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+  .sums li { grid-template-columns: minmax(0, 1fr) auto; }
+  .terms { grid-template-columns: minmax(0, 1fr); }
+  .sizes { grid-template-columns: 44px minmax(0, 1fr) 40px; }
+  .sizes small { display: none; }
+  .quad th, .quad td { padding-inline: 10px !important; }
   .net__facts { grid-template-columns: minmax(0, 1fr); }
   .shots__row--3, .shots__row--2 { grid-template-columns: minmax(0, 1fr); }
   .shots figure > em { position: static; width: 100%; aspect-ratio: auto; }
@@ -526,6 +584,7 @@ pre sup { font-size: 10px; line-height: 0; }
   .maps li::after { content: none !important; }
   .maps li > span { height: auto; }
   .big { font-size: 24px; }
+  .plot text { font-size: 20px; }
   .cells { justify-content: center; flex-wrap: wrap; }
   .log li { grid-template-columns: 66px 10px minmax(0, 1fr); }
   .log small { grid-column: 3; margin-top: -8px; }

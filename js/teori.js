@@ -147,6 +147,21 @@ const LOSSES = [
 const STRENGTHS = ['Cepat, karena gambar hanya diproses satu kali.', 'Ringan, jadi bisa berjalan di browser atau perangkat lapangan.', 'Melihat gambar secara utuh, jadi konteks di sekitar objek ikut dipakai.']
 const LIMITS = [`Objek kecil masih sulit. Pada data uji, mAP objek kecil hanya ${num(YOLO.small)}.`, 'Objek yang saling menutupi bisa terlewat atau terbuang saat NMS.', 'Hanya mengenali 12 kelas yang ada di data training.']
 
+const TERMS = [
+  ['Kotak (bounding box)', 'Persegi yang menandai letak objek di foto.'],
+  ['Confidence', 'Skor 0 sampai 1 tentang seberapa yakin model. Di sini tebakan di bawah 0,25 diabaikan.'],
+  ['Layer', 'Satu tahap perhitungan di dalam jaringan. YOLO11s punya 24 layer.'],
+  ['Filter dan channel', 'Filter mencari satu pola, misalnya garis tegak. Hasil satu filter disebut satu channel.'],
+  ['Peta fitur', 'Kumpulan channel dari satu layer. Nilainya tinggi di tempat pola ditemukan.'],
+  ['Stride', 'Berapa piksel foto yang diwakili satu sel. Stride 8 berarti satu sel mewakili 8×8 piksel.'],
+  ['P3, P4, dan P5', 'Peta fitur berukuran 80×80, 40×40, dan 20×20 untuk objek kecil, sedang, dan besar.'],
+  ['Anchor-free', 'Model langsung menebak jarak ke empat sisi kotak, tanpa contoh ukuran kotak yang disiapkan dulu.'],
+  ['IoU', 'Luas irisan dibagi luas gabungan dua kotak. Nilai 1 berarti persis sama.'],
+  ['NMS', 'Penyaring yang membuang kotak ganda untuk objek yang sama.'],
+  ['Loss', 'Angka kesalahan saat belajar. Training berusaha menurunkannya.'],
+  ['Epoch', 'Satu putaran belajar dengan semua foto latih.'],
+]
+
 const SOURCES = [
   ['Redmon, J., dkk. (2016). You only look once: Unified, real-time object detection. Proceedings of CVPR, 779–788.', 'https://doi.org/10.1109/CVPR.2016.91'],
   ['Redmon, J., & Farhadi, A. (2018). YOLOv3: An incremental improvement. arXiv:1804.02767.', 'https://arxiv.org/abs/1804.02767'],
@@ -168,7 +183,7 @@ export const TheoryView = {
       return { ...l, params: l.params ? num(l.params) : 'Tidak ada', block: BLOCKS[l.type], group: PARTS[l.part] }
     })
     const step = (by) => { at.value = (at.value + by + LAYERS.length) % LAYERS.length }
-    return { CONCEPT, COMPARE, HISTORY, PARTS, EXAMPLES, BLOCK_CARDS, NODES, LINES, SKIPS, OUTS, HEADS, DFL, LOSSES, STRENGTHS, LIMITS, SOURCES, W, H, TOTAL: num(TOTAL), COUNT: LAYERS.length, at, layer, step }
+    return { TERMS, CONCEPT, COMPARE, HISTORY, PARTS, EXAMPLES, BLOCK_CARDS, NODES, LINES, SKIPS, OUTS, HEADS, DFL, LOSSES, STRENGTHS, LIMITS, SOURCES, W, H, TOTAL: num(TOTAL), COUNT: LAYERS.length, at, layer, step }
   },
   template: `
     <hero eyebrow="Teori YOLO · YOLO11s" title="Apa itu YOLO dan bagaimana cara kerjanya?"
@@ -185,6 +200,11 @@ export const TheoryView = {
         <tbody><tr v-for="r in COMPARE" :key="r[0]"><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr></tbody></table></div>
       <h3 class="papers__title">Perkembangan singkat</h3>
       <ol class="goals history"><li v-for="h in HISTORY" :key="h[0]" class="box"><b>{{ h[0] }}</b><h4>{{ h[1] }}</h4><p>{{ h[2] }}</p></li></ol>
+    </section>
+
+    <section class="card card--stack lesson" aria-labelledby="istilah">
+      <header><span class="eyebrow">Istilah penting</span><h2 id="istilah" class="big">Kamus singkat sebelum lanjut</h2></header>
+      <dl class="terms"><div v-for="t in TERMS" :key="t[0]"><dt>{{ t[0] }}</dt><dd>{{ t[1] }}</dd></div></dl>
     </section>
 
     <section class="card card--stack lesson" aria-labelledby="susunan">

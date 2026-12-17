@@ -1,6 +1,6 @@
 // Hasil uji YOLO11s pada 200 gambar test, dari notebook. Latensi dan FPS diukur di GPU Tesla T4.
 export const YOLO = { caught: 153, falseAlarm: 2, map50: 0.769, map: 0.564, small: 0.213,
-  precision: 0.851, recall: 0.800, f1: 0.825, ms: 17.5, fps: 57.1, params: 9.4, size: 19.2 }
+  precision: 0.851, recall: 0.800, f1: 0.825, ms: 17.5, fps: 57.1, params: 9.4, gflops: 21.4, size: 19.2 }
 export const VIOLATING = 168
 export const COMPLIANT = 32
 
@@ -20,5 +20,6 @@ export const METRICS = [
   ['ms', 'Latensi (ms)', 1, 'Waktu untuk satu foto di GPU Tesla T4.'],
   ['fps', 'FPS', 1, 'Jumlah foto per detik di GPU Tesla T4. Di perangkat lain berbeda.'],
   ['params', 'Parameter (juta)', 1, 'Jumlah bobot yang dipelajari model.'],
+  ['gflops', 'GFLOPs', 1, 'Jumlah perhitungan untuk satu gambar 640×640, dalam miliar operasi. Notebook menulis 10,7 karena satu kali-tambah dihitung sebagai satu operasi, bukan dua.'],
   ['size', 'Ukuran file (MB)', 1, 'Ukuran file hasil training.'],
 ]
