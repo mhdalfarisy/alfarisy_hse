@@ -406,6 +406,55 @@ pre sup { font-size: 10px; line-height: 0; }
 .maps li:not(:last-child)::after { content: '→'; position: absolute; left: calc(100% + 2px); top: 52px; font-size: 20px; color: #5E6C78; }
 .maps p { font-size: 13px; line-height: 19px; }
 
+/* Teori YOLO */
+.numbered--row .concept { align-items: flex-start; color: var(--soft); }
+.compare { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--page); }
+.compare table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; line-height: 1.6; text-align: left; }
+.compare caption { padding: 16px 20px; text-align: left; }
+.compare th, .compare td { padding: 12px 20px; border-top: 1px solid var(--line); vertical-align: top; font-weight: 400; color: var(--soft); }
+.compare thead th { font-size: 13px; color: var(--faint); }
+.compare tbody th, .compare td:last-child { color: var(--text); }
+.history .box { gap: 6px; }
+.history .box > b { font: 700 24px var(--head); color: var(--yellow); }
+.history h4 { margin: 0; font: 600 16px var(--head); }
+.net__now { display: grid; align-content: start; gap: 8px; height: 100%; padding: 16px 20px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 12px; background: var(--well); }
+.net__now b { font: 700 20px var(--head); color: var(--c); }
+.net .net__now p { font-size: 15px; line-height: 23px; }
+.net__scroll { overflow-x: auto; }
+.net svg { display: block; width: 100%; min-width: 900px; }
+.net__head { font: 700 16px var(--head); }
+.net__line { fill: none; stroke: #5E6C78; stroke-width: 1.6; }
+.net__line--skip { stroke-dasharray: 6 5; }
+.net__name { font: 600 14px Inter, sans-serif; fill: var(--text); }
+.net__out { font: 500 12px var(--mono); fill: var(--soft); }
+.net__node { cursor: pointer; outline: none; }
+.net__node rect { fill: var(--card); stroke: color-mix(in srgb, var(--c) 45%, transparent); stroke-width: 1.4; }
+.net__node:hover rect { stroke: var(--c); }
+.net__node[aria-pressed='true'] rect { fill: color-mix(in srgb, var(--c) 22%, var(--card)); stroke: var(--c); stroke-width: 2.4; }
+.net__node:focus-visible rect { stroke: #fff; stroke-width: 2.4; }
+.net__detail { border-color: color-mix(in srgb, var(--c) 45%, transparent); background: var(--well); }
+.net__detail .eyebrow { color: var(--c); }
+.detail .card__head > .net__nav { display: flex; flex: none; flex-wrap: wrap; gap: 8px; }
+.net__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.net__facts span { color: var(--faint); }
+.net__inside { display: grid; gap: 12px; font-size: 14px; line-height: 1.6; color: var(--soft); }
+.net__inside b { font-weight: 600; color: var(--text); }
+.chain { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.chain li { position: relative; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--card); font-size: 13px; line-height: 20px; color: var(--text); }
+.chain li:not(:last-child)::after { content: '→'; position: absolute; left: calc(100% + 1px); top: 6px; width: 28px; text-align: center; color: var(--faint); }
+.dfl { display: flex; align-items: flex-end; justify-content: center; gap: 14px; min-height: 120px; }
+.dfl > div { display: grid; justify-items: center; gap: 4px; width: 40px; }
+.dfl i { width: 100%; border-radius: 4px 4px 0 0; background: var(--yellow); }
+.dfl code { color: var(--soft); }
+.losses { display: grid; gap: 12px; }
+.losses li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 1.6; color: var(--soft); }
+.losses code { font-size: 16px; color: var(--yellow-2); }
+.losses b { display: block; font-weight: 600; color: var(--text); }
+.points { display: grid; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--soft); }
+.points li { position: relative; padding-left: 20px; }
+.points li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.points--bad li::before { background: var(--bad); }
+
 /* Layar sedang */
 @media (max-width: 1180px) {
   .split { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
@@ -421,6 +470,8 @@ pre sup { font-size: 10px; line-height: 0; }
 }
 @media (max-width: 860px) {
   .papers li { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+  .net__facts { grid-template-columns: minmax(0, 1fr); }
+  .compare th, .compare td, .compare caption { padding-inline: 16px; }
   .wrap { padding-inline: 16px; }
   main { gap: 24px; padding-block: 20px 40px !important; }
   .top .wrap { padding-block: 12px; }

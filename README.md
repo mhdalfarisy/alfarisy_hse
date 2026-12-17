@@ -10,6 +10,7 @@ Hijau = APD dipakai, merah = pelanggaran, biru = pekerja.
 
 ## Isi website
 - **Home**: latar belakang, dasar dari jurnal HSE, alasan memakai YOLO, tujuan, dan manfaat penelitian.
+- **Teori YOLO**: konsep, arsitektur YOLO11s per layer (diagram yang bisa diklik), blok penyusun, dan rumus.
 - **Deteksi**: unggah, foto, tempel, atau pilih foto contoh. Enam tahap deteksi terlihat satu per satu, lalu hasilnya bisa dilihat sebagai gambar, animasi, atau plot interaktif.
 - **Kamera Langsung**: deteksi terus-menerus dari kamera, dengan bunyi peringatan dan log pelanggaran yang bisa diunduh sebagai CSV.
 - **Hasil Uji**: akurasi, kecepatan, dan hasil pengecekan pelanggaran YOLO11s pada 200 foto test.
