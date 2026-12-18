@@ -26,12 +26,19 @@ const App = {
   components: { Icon, KeepAlive, SlideShow },
   setup() {
     const page = ref(find().hash)
-    const showing = ref(false)
+    // Alamat #presentasi langsung membuka slide, misalnya dari tombol di situs UAS-Computer-Vision-S2.
+    const DECK = '#presentasi'
+    const showing = ref(location.hash === DECK)
     let opener = null
     const present = (e) => { opener = e.currentTarget; showing.value = true }
-    const stop = () => { showing.value = false; nextTick(() => opener?.focus()) }
+    const stop = () => {
+      showing.value = false
+      if (location.hash === DECK) history.replaceState(null, '', location.pathname + location.search + page.value)
+      nextTick(() => opener?.focus())
+    }
     const visit = (hash) => { if (location.hash === hash) scrollTo(0, 0); else location.hash = hash }
     addEventListener('hashchange', async () => {
+      if (location.hash === DECK) { showing.value = true; return }
       page.value = find().hash
       await nextTick()
       scrollTo(0, 0)
