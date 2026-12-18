@@ -100,6 +100,15 @@ const SKIPS = [
   `M${mid(0)} ${y(11) + H / 2}V${y(12)}H${right(1) + 40}V${y(10)}H${X[2] - 3}`,
 ]
 const OUTS = [across(1, 3, 4), across(2, 3, 8), across(2, 3, 11)]
+// Label pada garis dari Backbone ke Neck. Klik label untuk membaca kenapa fitur itu dipindahkan.
+// [garis, titik tengah label x dan y, label, judul, penjelasan]
+const gap = (right(0) + X[1]) / 2
+const LINKS = [
+  [LINES[11], gap, y(11), 'P5: konteks', 'Kenapa Backbone berlanjut ke Neck di layer 11?', 'Backbone selesai di layer 10 dengan peta 20×20. Peta ini paling paham isi gambar, tetapi terlalu kasar untuk benda kecil. Neck mengambilnya lalu memperbesarnya dua kali (Upsample) supaya ukurannya sama dengan P4 dan bisa digabung dengan detail dari Backbone. Inilah jalur FPN (Lin dkk., 2017).'],
+  [SKIPS[1], gap, (y(7) + y(8)) / 2, 'P4: detail', 'Kenapa layer 6 dikirim ke layer 12?', 'Layer 6 adalah peta 40×40 yang masih menyimpan letak bagian badan dengan cukup tepat. Peta P5 yang diperbesar di layer 11 hanya tahu letak pekerja secara kasar, jadi perlu dilengkapi detail ini. Keduanya berukuran 40×40, sehingga bisa ditumpuk di layer 12.'],
+  [SKIPS[0], gap, y(5), 'P3: detail', 'Kenapa layer 4 dikirim ke layer 15?', 'Layer 4 adalah peta 80×80, peta paling detail di Backbone. Helm, kacamata, dan sarung tangan masih terlihat di sini. Setelah layer 4, Backbone terus memperkecil peta, jadi detail ini hilang kalau tidak dikirim langsung. Layer 14 juga berukuran 80×80, jadi keduanya bisa ditumpuk di layer 15.'],
+  [SKIPS[3], 420, y(12), 'P5 ke PAN', 'Kenapa layer 10 juga dikirim ke layer 21?', 'Jalur PAN membawa detail letak dari P3 dan P4 turun kembali ke skala 20×20. Di layer 21 detail itu ditumpuk dengan fitur P5 asli dari Backbone, jadi peta untuk objek besar punya konteks yang kuat sekaligus letak yang tepat (Liu dkk., 2018).'],
+].map(([d, cx, cy, label, title, text]) => ({ d, skip: d !== LINES[11], label, title, text, cx, cy, w: Math.round(label.length * 6.6 + 20) }))
 const HEADS = [[0, 'Backbone', 0], [1, 'Neck · FPN (naik)', 1], [2, 'Neck · PAN (turun)', 1], [3, 'Head', 2]].map(([col, text, part]) => ({ x: mid(col), text, color: PARTS[part].color }))
 
 // Gambar contoh dibuat dari keluaran layer model ini untuk samples/contoh-3.jpg (confidence 0,25, NMS IoU 0,7).
@@ -182,8 +191,10 @@ export const TheoryView = {
       const l = LAYERS[at.value]
       return { ...l, params: l.params ? num(l.params) : 'Tidak ada', block: BLOCKS[l.type], group: PARTS[l.part] }
     })
-    const step = (by) => { at.value = (at.value + by + LAYERS.length) % LAYERS.length }
-    return { TERMS, CONCEPT, COMPARE, HISTORY, PARTS, EXAMPLES, BLOCK_CARDS, NODES, LINES, SKIPS, OUTS, HEADS, DFL, LOSSES, STRENGTHS, LIMITS, SOURCES, W, H, TOTAL: num(TOTAL), COUNT: LAYERS.length, at, layer, step }
+    const link = ref(null)
+    const pick = (id) => { at.value = id; link.value = null }
+    const step = (by) => pick((at.value + by + LAYERS.length) % LAYERS.length)
+    return { TERMS, CONCEPT, COMPARE, HISTORY, PARTS, EXAMPLES, BLOCK_CARDS, NODES, LINES, SKIPS, OUTS, HEADS, LINKS, DFL, LOSSES, STRENGTHS, LIMITS, SOURCES, W, H, TOTAL: num(TOTAL), COUNT: LAYERS.length, at, layer, link, pick, step }
   },
   template: `
     <hero eyebrow="Teori YOLO · YOLO11s" title="Apa itu YOLO dan bagaimana cara kerjanya?"
@@ -217,19 +228,27 @@ export const TheoryView = {
         <h3>Diagram lengkap</h3><p>Klik salah satu kotak untuk melihat tugas dan isinya. Angka di kanan adalah tinggi × lebar × channel.</p>
         <div class="net__scroll" tabindex="0" role="region" aria-label="Diagram arsitektur YOLO11s, bisa digeser ke samping">
           <svg viewBox="-2 0 1194 762" role="group" aria-label="Arsitektur YOLO11s: backbone layer 0 sampai 10, neck layer 11 sampai 22, dan head layer 23">
-            <defs><marker id="ujung" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8796A3"/></marker></defs>
+            <defs><marker id="ujung" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8796A3"/></marker>
+              <marker id="ujung-on" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#FFC21A"/></marker></defs>
             <text v-for="h in HEADS" :key="h.text" :x="h.x" y="22" text-anchor="middle" class="net__head" :fill="h.color">{{ h.text }}</text>
             <path v-for="d in LINES" :key="d" :d="d" class="net__line" marker-end="url(#ujung)"/>
             <path v-for="d in SKIPS" :key="d" :d="d" class="net__line net__line--skip" marker-end="url(#ujung)"/>
             <path v-for="d in OUTS" :key="d" :d="d" class="net__line" marker-end="url(#ujung)"/>
-            <foreignObject x="340" y="42" width="850" height="126"><div class="net__now" :style="{ '--c': layer.group.color }"><b>Layer {{ layer.id }} · {{ layer.type }}</b><p>{{ layer.role }}</p><small>Detail lengkapnya ada di bawah diagram.</small></div></foreignObject>
+            <path v-if="link" :d="link.d" class="net__line net__line--on" :class="{ 'net__line--skip': link.skip }" marker-end="url(#ujung-on)"/>
+            <g v-for="k in LINKS" :key="k.label" class="net__tag" role="button" tabindex="0" :aria-pressed="link?.label === k.label" :aria-label="k.title"
+               @click="link = k" @keydown.enter.prevent="link = k" @keydown.space.prevent="link = k">
+              <rect :x="k.cx - k.w / 2" :y="k.cy - 11" :width="k.w" height="22" rx="11"/><text :x="k.cx" :y="k.cy + 4" text-anchor="middle">{{ k.label }}</text></g>
+            <foreignObject x="340" y="42" width="850" :height="link ? 160 : 126">
+              <div v-if="link" class="net__now" style="--c: #FFC21A"><b>{{ link.title }}</b><p>{{ link.text }}</p></div>
+              <div v-else class="net__now" :style="{ '--c': layer.group.color }"><b>Layer {{ layer.id }} · {{ layer.type }}</b><p>{{ layer.role }}</p><small>Detail lengkapnya ada di bawah diagram.</small></div></foreignObject>
             <g><rect x="0" y="42" :width="W" :height="H" rx="9" fill="#1F2830" stroke="#3A4652"/><text x="12" y="67" class="net__name">Gambar</text><text :x="W - 12" y="67" text-anchor="end" class="net__out">640×640×3</text></g>
-            <g v-for="n in NODES" :key="n.key" class="net__node" :style="{ '--c': n.color }" role="button" tabindex="0" :aria-pressed="at === n.layer" :aria-label="'Layer ' + n.title + ', keluaran ' + n.out"
-               @click="at = n.layer" @keydown.enter.prevent="at = n.layer" @keydown.space.prevent="at = n.layer">
+            <g v-for="n in NODES" :key="n.key" class="net__node" :style="{ '--c': n.color }" role="button" tabindex="0" :aria-pressed="!link && at === n.layer" :aria-label="'Layer ' + n.title + ', keluaran ' + n.out"
+               @click="pick(n.layer)" @keydown.enter.prevent="pick(n.layer)" @keydown.space.prevent="pick(n.layer)">
               <rect :x="n.x" :y="n.y" :width="W" :height="H" rx="9"/><text :x="n.x + 12" :y="n.y + 25" class="net__name">{{ n.title }}</text><text :x="n.x + W - 12" :y="n.y + 25" text-anchor="end" class="net__out">{{ n.out }}</text></g>
           </svg>
         </div>
-        <small>Garis putus-putus adalah sambungan yang membawa fitur ke layer yang lebih jauh, supaya detailnya tidak hilang.</small>
+        <p class="net__why"><b>Kenapa fitur pindah dari Backbone ke Neck?</b> Makin dalam, peta Backbone makin kecil: makin paham isi gambar, tetapi detail letaknya makin hilang. Karena itu Neck mengambil peta dari tiga kedalaman, yaitu P3 (layer 4), P4 (layer 6), dan P5 (layer 10), lalu menggabungkan konteks dan detail. Dua peta hanya bisa ditumpuk kalau lebar dan tingginya sama, jadi tiap garis selalu menuju layer Neck dengan ukuran yang cocok.</p>
+        <small>Garis putus-putus adalah sambungan yang membawa fitur ke layer yang lebih jauh, supaya detailnya tidak hilang. Klik label kuning pada garis untuk membaca alasannya.</small>
       </div>
 
       <article class="detail card card--stack net__detail" aria-live="polite" :style="{ '--c': layer.group.color }">

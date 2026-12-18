@@ -425,6 +425,14 @@ pre sup { font-size: 10px; line-height: 0; }
 .net__head { font: 700 16px var(--head); }
 .net__line { fill: none; stroke: #5E6C78; stroke-width: 1.6; }
 .net__line--skip { stroke-dasharray: 6 5; }
+.net__line--on { stroke: #FFC21A; stroke-width: 2.6; }
+.net__tag { cursor: pointer; outline: none; }
+.net__tag rect { fill: #2A2410; stroke: color-mix(in srgb, #FFC21A 60%, transparent); stroke-width: 1.2; }
+.net__tag text { font: 600 11px Inter, sans-serif; fill: #FFD65C; }
+.net__tag:hover rect, .net__tag[aria-pressed='true'] rect { fill: #4A3A0C; stroke: #FFC21A; stroke-width: 2; }
+.net__tag:focus-visible rect { stroke: #fff; stroke-width: 2; }
+.net__why { font-size: 14px; line-height: 1.6; color: var(--soft); }
+.net__why b { color: var(--text); }
 .net__name { font: 600 14px Inter, sans-serif; fill: var(--text); }
 .net__out { font: 500 12px var(--mono); fill: var(--soft); }
 .net__node { cursor: pointer; outline: none; }
