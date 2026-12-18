@@ -2,7 +2,7 @@
 // di atas ambang confidence membuat gambar berstatus TIDAK PATUH.
 
 export const LOW_CONF = 0.5                 // di bawah ini ditandai perlu dicek manual
-const MIN_IOA = 0.5                         // porsi kotak APD yang harus berada di dalam kotak pekerja
+export const MIN_IOA = 0.5                         // porsi kotak APD yang harus berada di dalam kotak pekerja
 
 export const ITEMS = [
   { key: 'helmet', bad: 'no_helmet', label: 'Helm', name: 'helm',

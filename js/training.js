@@ -7,15 +7,15 @@ import { Hero } from './components.js'
 const num = (v, d = 0) => v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d })
 
 // [kelas, latih, validasi, uji]
-const CLASSES = [
+export const CLASSES = [
   ['boots', 1738, 265, 481], ['Person', 1680, 282, 481], ['gloves', 1330, 218, 381], ['vest', 1263, 213, 340],
   ['helmet', 1098, 184, 294], ['no_gloves', 711, 128, 203], ['no_helmet', 535, 99, 179], ['goggles', 515, 97, 139],
   ['no_boots', 462, 107, 178], ['no_vest', 376, 61, 130], ['forklift', 233, 42, 73], ['no_goggle', 225, 40, 82],
 ].map(([name, ...n]) => ({ name, n, total: n[0] + n[1] + n[2], bad: name.startsWith('no_') }))
-const MOST = CLASSES[0].total
+export const MOST = CLASSES[0].total
 const SUMS = [0, 1, 2].map((i) => CLASSES.reduce((s, c) => s + c.n[i], 0))
 
-const PHOTOS = [
+export const PHOTOS = [
   ['data-1', 'Dekat dan ramai', 'Enam pekerja. Ada yang lengkap, ada yang tanpa helm, rompi, atau kacamata.'],
   ['data-2', 'Banyak pelanggaran', 'Satu pekerja tanpa helm, kacamata, rompi, sarung tangan, dan sepatu keselamatan.'],
   ['data-3', 'Jauh', 'Pekerja tampak kecil, sehingga APD-nya jauh lebih sulit dilihat.'],
@@ -35,7 +35,7 @@ export const SETTINGS = [
   ['Seed', '42', 'Pengacakan dikunci supaya percobaan bisa diulang.'],
   ['Perangkat', 'GPU Tesla T4', 'Di Google Colab, sekitar 13 menit untuk 50 epoch.'],
 ]
-const AUGMENTS = [
+export const AUGMENTS = [
   ['Mosaic', 'Empat foto digabung jadi satu, supaya model terbiasa dengan objek kecil dan latar yang beragam. Dimatikan pada 10 epoch terakhir.'],
   ['Cermin kiri-kanan', 'Peluang 50%.'],
   ['Perbesar, perkecil, dan geser', 'Skala sampai ±50%, geser sampai ±10%.'],

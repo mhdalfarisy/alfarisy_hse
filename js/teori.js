@@ -10,14 +10,14 @@ export const CONCEPT = [
   ['Saring yang ragu', 'Tebakan dengan skor di bawah confidence threshold dibuang.'],
   ['Buang kotak ganda', 'NMS menyisakan satu kotak terbaik untuk tiap objek.'],
 ]
-const COMPARE = [
+export const COMPARE = [
   ['Ukuran gambar masuk', '448 × 448', '640 × 640'],
   ['Kisi-kisi (grid)', 'Satu: 7 × 7', 'Tiga: 80 × 80, 40 × 40, 20 × 20'],
   ['Jumlah tebakan', '98 kotak', '8.400 kandidat'],
   ['Cara menebak kotak', 'Titik pusat, lebar, dan tinggi', 'Jarak dari titik tengah sel ke empat sisi kotak'],
   ['Angka per tebakan', '4 koordinat + 1 skor, dan 20 kelas per sel', '4 koordinat + 12 kelas APD'],
 ]
-const HISTORY = [
+export const HISTORY = [
   ['2016', 'YOLO', 'Deteksi objek dijadikan satu kali proses oleh satu jaringan.'],
   ['2018', 'YOLOv3', 'Menebak pada tiga skala, jadi objek kecil lebih tertangkap.'],
   ['2023', 'YOLOv8', 'Tanpa anchor, dan cabang kotak terpisah dari cabang kelas.'],
@@ -73,14 +73,14 @@ const BLOCKS = {
   Concat: { name: 'Concat', chain: ['Dua peta fitur', 'Ditumpuk', 'Channel bertambah'], text: 'Menumpuk dua peta fitur yang lebar dan tingginya sama, jadi jumlah channel-nya dijumlahkan. Tidak ada bobot yang dipelajari.' },
   Detect: { name: 'Detect', chain: ['Fitur 3 skala', 'Cabang kotak dan cabang kelas', 'Kotak + 12 skor'], text: 'Dua cabang terpisah (decoupled). Cabang kotak menebak jarak ke empat sisi, cabang kelas menebak skor 12 kelas.' },
 }
-const BLOCK_CARDS = ['Conv', 'C3k2', 'SPPF', 'C2PSA', 'Concat', 'Detect'].map((k) => BLOCKS[k])
+export const BLOCK_CARDS = ['Conv', 'C3k2', 'SPPF', 'C2PSA', 'Concat', 'Detect'].map((k) => BLOCKS[k])
 
 // Letak kotak pada diagram: kolom (0–3) dan baris. Baris dipilih supaya sambungan antarskala tidak saling menimpa.
-const X = [0, 340, 650, 960], W = 230, H = 40
+export const X = [0, 340, 650, 960], W = 230, H = 40
 const y = (row) => 62 + 56 * row
 const PLACE = { 11: [1, 11], 12: [1, 8], 13: [1, 7], 14: [1, 6], 15: [1, 5], 16: [1, 4], 17: [2, 6], 18: [2, 7], 19: [2, 8], 20: [2, 9], 21: [2, 10], 22: [2, 11] }
 const node = (layer, col, row, title, out) => ({ key: `${layer}-${row}`, layer, x: X[col], y: y(row) - H / 2, title, out, color: PARTS[LAYERS[layer].part].color })
-const NODES = [
+export const NODES = [
   ...LAYERS.slice(0, 23).map((l) => node(l.id, ...(PLACE[l.id] ?? [0, l.id + 1]), `${l.id} · ${l.type}`, l.out)),
   node(23, 3, 4, '23 · Detect P3', '80×80'), node(23, 3, 8, '23 · Detect P4', '40×40'), node(23, 3, 11, '23 · Detect P5', '20×20'),
 ]
@@ -88,32 +88,32 @@ const mid = (col) => X[col] + W / 2, right = (col) => X[col] + W
 const down = (col, a, b) => `M${mid(col)} ${y(a) + H / 2}V${y(b) - H / 2 - 3}`
 const up = (col, a, b) => `M${mid(col)} ${y(a) - H / 2}V${y(b) + H / 2 + 3}`
 const across = (a, b, row) => `M${right(a)} ${y(row)}H${X[b] - 3}`
-const LINES = [
+export const LINES = [
   ...Array.from({ length: 11 }, (_, i) => down(0, i, i + 1)),
   across(0, 1, 11), up(1, 11, 8), up(1, 8, 7), up(1, 7, 6), up(1, 6, 5), up(1, 5, 4),
   down(2, 6, 7), down(2, 7, 8), down(2, 8, 9), down(2, 9, 10), down(2, 10, 11),
   `M${mid(2)} ${y(4)}V${y(6) - H / 2 - 3}`,
 ]
 // Sambungan antarskala, digambar putus-putus.
-const SKIPS = [
+export const SKIPS = [
   across(0, 1, 5), `M${right(0)} ${y(7)}H${right(0) + 55}V${y(8)}H${X[1] - 3}`, across(1, 2, 7),
   `M${mid(0)} ${y(11) + H / 2}V${y(12)}H${right(1) + 40}V${y(10)}H${X[2] - 3}`,
 ]
-const OUTS = [across(1, 3, 4), across(2, 3, 8), across(2, 3, 11)]
+export const OUTS = [across(1, 3, 4), across(2, 3, 8), across(2, 3, 11)]
 // Label pada garis dari Backbone ke Neck. Klik label untuk membaca kenapa fitur itu dipindahkan.
 // [garis, titik tengah label x dan y, label, judul, penjelasan]
 const gap = (right(0) + X[1]) / 2
-const LINKS = [
+export const LINKS = [
   [LINES[11], gap, y(11), 'P5: konteks', 'Kenapa Backbone berlanjut ke Neck di layer 11?', 'Backbone selesai di layer 10 dengan peta 20×20. Peta ini paling paham isi gambar, tetapi terlalu kasar untuk benda kecil. Neck mengambilnya lalu memperbesarnya dua kali (Upsample) supaya ukurannya sama dengan P4 dan bisa digabung dengan detail dari Backbone. Inilah jalur FPN (Lin dkk., 2017).'],
   [SKIPS[1], gap, (y(7) + y(8)) / 2, 'P4: detail', 'Kenapa layer 6 dikirim ke layer 12?', 'Layer 6 adalah peta 40×40 yang masih menyimpan letak bagian badan dengan cukup tepat. Peta P5 yang diperbesar di layer 11 hanya tahu letak pekerja secara kasar, jadi perlu dilengkapi detail ini. Keduanya berukuran 40×40, sehingga bisa ditumpuk di layer 12.'],
   [SKIPS[0], gap, y(5), 'P3: detail', 'Kenapa layer 4 dikirim ke layer 15?', 'Layer 4 adalah peta 80×80, peta paling detail di Backbone. Helm, kacamata, dan sarung tangan masih terlihat di sini. Setelah layer 4, Backbone terus memperkecil peta, jadi detail ini hilang kalau tidak dikirim langsung. Layer 14 juga berukuran 80×80, jadi keduanya bisa ditumpuk di layer 15.'],
   [SKIPS[3], 420, y(12), 'P5 ke PAN', 'Kenapa layer 10 juga dikirim ke layer 21?', 'Jalur PAN membawa detail letak dari P3 dan P4 turun kembali ke skala 20×20. Di layer 21 detail itu ditumpuk dengan fitur P5 asli dari Backbone, jadi peta untuk objek besar punya konteks yang kuat sekaligus letak yang tepat (Liu dkk., 2018).'],
 ].map(([d, cx, cy, label, title, text]) => ({ d, skip: d !== LINES[11], label, title, text, cx, cy, w: Math.round(label.length * 6.6 + 20) }))
-const HEADS = [[0, 'Backbone', 0], [1, 'Neck · FPN (naik)', 1], [2, 'Neck · PAN (turun)', 1], [3, 'Head', 2]].map(([col, text, part]) => ({ x: mid(col), text, color: PARTS[part].color }))
+export const HEADS = [[0, 'Backbone', 0], [1, 'Neck · FPN (naik)', 1], [2, 'Neck · PAN (turun)', 1], [3, 'Head', 2]].map(([col, text, part]) => ({ x: mid(col), text, color: PARTS[part].color }))
 
 // Gambar contoh dibuat dari keluaran layer model ini untuk samples/contoh-3.jpg (confidence 0,25, NMS IoU 0,7).
 // [file, judul, ukuran, penjelasan]
-const BACKBONE = [
+export const BACKBONE = [
   ['foto', 'Foto masuk', '640×360 + padding', 'Tiga pekerja. Yang di tengah tidak memakai helm.'],
   ['backbone-tepi', 'Garis tepi', 'Layer 0 · 320×320', 'Filter ini menyala di pinggir badan, alat, dan batu.'],
   ['backbone-warna', 'Warna', 'Layer 0 · 320×320', 'Filter lain menyala di rompi kuning. Rompi oranye tetap redup.'],
@@ -121,42 +121,42 @@ const BACKBONE = [
   ['backbone-p4', 'Bagian badan (P4)', 'Layer 6 · 40×40', 'Menyala di badan dan lengan pekerja. Latar belakang mulai diabaikan.'],
   ['backbone-p5', 'Pekerja utuh (P5)', 'Layer 10 · 20×20', 'Tinggal tiga titik panas, satu untuk tiap pekerja. Posisinya benar, tetapi gambarnya kasar.'],
 ]
-const FUSION = [
+export const FUSION = [
   ['backbone-p5', 'Konteks dari P5', 'Layer 10 · 20×20', 'Tahu di mana pekerjanya, tetapi kasar.'],
   ['backbone-p3', 'Detail dari P3', 'Layer 4 · 80×80', 'Halus, tetapi belum tahu mana yang penting.'],
   ['neck-p3', 'Setelah digabung', 'Layer 16 · 80×80', 'Halus dan tepat: yang paling menyala adalah kepala dan tangan ketiga pekerja.'],
 ]
-const NECK_OUT = [
+export const NECK_OUT = [
   ['neck-p3', 'Objek kecil (P3)', 'Layer 16 · 80×80', 'Menyorot kepala dan tangan.'],
   ['neck-p4', 'Objek sedang (P4)', 'Layer 19 · 40×40', 'Menyorot sepatu.'],
   ['neck-p5', 'Objek besar (P5)', 'Layer 22 · 20×20', 'Menyorot badan pekerja secara utuh.'],
 ]
-const HEAD_OUT = [
+export const HEAD_OUT = [
   ['head-p3', 'Grid 80×80', '11 objek', 'Benda kecil: helm, kacamata, dan sarung tangan.'],
   ['head-p4', 'Grid 40×40', '10 objek', 'Rompi, sepatu, dan kepala tanpa helm (merah).'],
   ['head-p5', 'Grid 20×20', '3 objek', 'Ketiga pekerja.'],
 ]
-const NMS_OUT = [
+export const NMS_OUT = [
   ['head-sebelum', 'Sebelum NMS', '222 kotak', 'Satu objek ditebak oleh banyak sel, jadi kotaknya bertumpuk.'],
   ['head-sesudah', 'Setelah NMS', '24 kotak', 'Tersisa satu kotak terbaik untuk tiap objek, termasuk satu pelanggaran: tanpa helm.'],
 ]
-const EXAMPLES = [
+export const EXAMPLES = [
   { part: 0, title: 'Backbone: dari garis menjadi pekerja', text: 'Dari gambar pertama sampai terakhir, peta makin kecil sehingga kotak-kotaknya makin besar. Yang dikenali pun berubah, dari garis dan warna menjadi pekerja utuh.', rows: [{ items: BACKBONE, cols: 3 }] },
   { part: 1, title: 'Neck: menggabungkan konteks dan detail', text: 'P5 tahu letak pekerja tetapi kasar, sedangkan P3 halus tetapi ramai. Neck menggabungkan keduanya, juga dengan P4.', rows: [{ items: FUSION, cols: 3, signs: ['+', '='] }, { head: 'Hasil Neck: tiga peta untuk tiga ukuran objek', items: NECK_OUT, cols: 3 }] },
   { part: 2, title: 'Head: menebak kotak dan kelas', text: 'Tiap peta menebak objek dengan ukuran yang cocok. Sel kuning adalah sel yang menebak objek dengan skor minimal 0,25.', rows: [{ items: HEAD_OUT, cols: 3 }, { head: 'Terakhir, kotak ganda dibuang', items: NMS_OUT, cols: 2, signs: ['→'] }] },
 ].map((e) => ({ ...e, ...PARTS[e.part], title: e.title, text: e.text }))
 
 // Contoh DFL: peluang jarak 3, 4, dan 5 sel.
-const DFL = [[2, 0], [3, 0.2], [4, 0.7], [5, 0.1], [6, 0]]
-const LOSSES = [
+export const DFL = [[2, 0], [3, 0.2], [4, 0.7], [5, 0.1], [6, 0]]
+export const LOSSES = [
   ['7,5', 'CIoU', 'Kotak', 'Seberapa pas kotak tebakan dengan kotak asli: luas irisan, jarak titik tengah, dan bentuknya.'],
   ['0,5', 'BCE', 'Kelas', 'Seberapa benar skor tiap kelas, misalnya helmet atau no_helmet.'],
   ['1,5', 'DFL', 'Sisi kotak', 'Seberapa yakin model pada letak tiap sisi kotak.'],
 ]
-const STRENGTHS = ['Cepat, karena gambar hanya diproses satu kali.', 'Ringan, jadi bisa berjalan di browser atau perangkat lapangan.', 'Melihat gambar secara utuh, jadi konteks di sekitar objek ikut dipakai.']
-const LIMITS = [`Objek kecil masih sulit. Pada data uji, mAP objek kecil hanya ${num(YOLO.small)}.`, 'Objek yang saling menutupi bisa terlewat atau terbuang saat NMS.', 'Hanya mengenali 12 kelas yang ada di data training.']
+export const STRENGTHS = ['Cepat, karena gambar hanya diproses satu kali.', 'Ringan, jadi bisa berjalan di browser atau perangkat lapangan.', 'Melihat gambar secara utuh, jadi konteks di sekitar objek ikut dipakai.']
+export const LIMITS = [`Objek kecil masih sulit. Pada data uji, mAP objek kecil hanya ${num(YOLO.small)}.`, 'Objek yang saling menutupi bisa terlewat atau terbuang saat NMS.', 'Hanya mengenali 12 kelas yang ada di data training.']
 
-const TERMS = [
+export const TERMS = [
   ['Kotak (bounding box)', 'Persegi yang menandai letak objek di foto.'],
   ['Confidence', 'Skor 0 sampai 1 tentang seberapa yakin model. Di sini tebakan di bawah 0,25 diabaikan.'],
   ['Layer', 'Satu tahap perhitungan di dalam jaringan. YOLO11s punya 24 layer.'],
@@ -171,7 +171,7 @@ const TERMS = [
   ['Epoch', 'Satu putaran belajar dengan semua foto latih.'],
 ]
 
-const SOURCES = [
+export const SOURCES = [
   ['Redmon, J., dkk. (2016). You only look once: Unified, real-time object detection. Proceedings of CVPR, 779–788.', 'https://doi.org/10.1109/CVPR.2016.91'],
   ['Redmon, J., & Farhadi, A. (2018). YOLOv3: An incremental improvement. arXiv:1804.02767.', 'https://arxiv.org/abs/1804.02767'],
   ['Ultralytics. Dokumentasi YOLOv8.', 'https://docs.ultralytics.com/models/yolov8/'],

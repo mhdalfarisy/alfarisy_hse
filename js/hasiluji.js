@@ -6,12 +6,12 @@ import { AP, COMPLIANT, METRICS, VIOLATING, YOLO } from './metrics.js'
 
 const id = (v, digits = 0) => v.toLocaleString('id-ID', { minimumFractionDigits: digits, maximumFractionDigits: digits })
 const pct = (a, b, d = 1) => id(a / b * 100, d) + '%'
-const TOTAL = VIOLATING + COMPLIANT
-const MISSED = VIOLATING - YOLO.caught
-const CLEAN = COMPLIANT - YOLO.falseAlarm
+export const TOTAL = VIOLATING + COMPLIANT
+export const MISSED = VIOLATING - YOLO.caught
+export const CLEAN = COMPLIANT - YOLO.falseAlarm
 
 // Tingkat foto: [nama, hitungan, hasil, arti]
-const IMAGE_METRICS = [
+export const IMAGE_METRICS = [
   ['Recall', `${YOLO.caught} ÷ (${YOLO.caught} + ${MISSED})`, pct(YOLO.caught, VIOLATING), 'Dari semua foto pelanggaran, berapa yang tertangkap. Rentang kepercayaan 95%: 85,8% sampai 94,5%.'],
   ['Precision', `${YOLO.caught} ÷ (${YOLO.caught} + ${YOLO.falseAlarm})`, pct(YOLO.caught, YOLO.caught + YOLO.falseAlarm), 'Dari semua foto yang ditandai melanggar, berapa yang memang melanggar.'],
   ['Specificity', `${CLEAN} ÷ (${CLEAN} + ${YOLO.falseAlarm})`, pct(CLEAN, COMPLIANT), 'Dari semua foto patuh, berapa yang dinilai patuh. Foto patuhnya hanya 32, jadi angka ini masih kasar.'],
@@ -19,8 +19,8 @@ const IMAGE_METRICS = [
 ]
 
 // Tingkat objek pada confidence 0,25 dan IoU 0,5 (notebook bagian 11).
-const TP = 2370, FP = 416, FN = 591
-const FORMULAS = [
+export const TP = 2370, FP = 416, FN = 591
+export const FORMULAS = [
   ['Precision', 'TP ÷ (TP + FP)', `${id(TP)} ÷ (${id(TP)} + ${FP})`, id(TP / (TP + FP), 3)],
   ['Recall', 'TP ÷ (TP + FN)', `${id(TP)} ÷ (${id(TP)} + ${FN})`, id(TP / (TP + FN), 3)],
   ['F1', '2 × P × R ÷ (P + R)', '2 × 0,851 × 0,800 ÷ (0,851 + 0,800)', id(2 * TP / (2 * TP + FP + FN), 3)],
@@ -32,7 +32,7 @@ export const SIZES = [
   { title: 'Hanya pelanggaran', color: '#EF4444', rows: [['< 8', 17, 135], ['8–16', 65, 156], ['16–32', 141, 180], ['32–64', 156, 180], ['≥ 64', 119, 121]] },
 ]
 
-const NAMES = ['helmet', 'gloves', 'vest', 'boots', 'goggles', 'Person', 'no_helmet', 'no_gloves', 'no_vest', 'no_boots', 'no_goggle', 'forklift']
+export const NAMES = ['helmet', 'gloves', 'vest', 'boots', 'goggles', 'Person', 'no_helmet', 'no_gloves', 'no_vest', 'no_boots', 'no_goggle', 'forklift']
 // Baris = label asli, kolom = tebakan model, kolom terakhir = tidak terdeteksi. Baris terakhir = tebakan tanpa objek asli.
 const MATRIX = [
   [246, 0, 0, 0, 0, 1, 5, 0, 0, 0, 0, 0, 42],
@@ -49,7 +49,7 @@ const MATRIX = [
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 55, 18],
   [17, 54, 10, 99, 12, 30, 19, 24, 12, 11, 43, 13, null],
 ]
-const ROWS = MATRIX.map((cells, r) => {
+export const ROWS = MATRIX.map((cells, r) => {
   const sum = cells.reduce((s, n) => s + (n ?? 0), 0)
   return { name: NAMES[r] ?? 'tidak ada objek', bad: NAMES[r]?.startsWith('no_'), cells: cells.map((n, c) => ({ n, hit: r === c && r < 12,
     style: n && r < 12 ? { background: `color-mix(in srgb, #C98F00 ${Math.round(12 + n / sum * 88)}%, transparent)`, color: n / sum > 0.75 ? '#0F1419' : null } : null })) }
@@ -63,7 +63,7 @@ export const MISTAKES = [
 ]
 
 // [ambang, tertangkap, alarm palsu, precision objek, recall objek]
-const THRESHOLDS = [[0.05, 164, 5, 0.618, 0.835], [0.10, 160, 3, 0.715, 0.828], [0.15, 156, 3, 0.779, 0.820], [0.25, 153, 2, 0.853, 0.801], [0.40, 148, 2, 0.911, 0.769], [0.50, 148, 1, 0.936, 0.748], [0.70, 130, 0, 0.970, 0.684]]
+export const THRESHOLDS = [[0.05, 164, 5, 0.618, 0.835], [0.10, 160, 3, 0.715, 0.828], [0.15, 156, 3, 0.779, 0.820], [0.25, 153, 2, 0.853, 0.801], [0.40, 148, 2, 0.911, 0.769], [0.50, 148, 1, 0.936, 0.748], [0.70, 130, 0, 0.970, 0.684]]
 
 export const CONCLUSIONS = [
   ['Akurasi', `YOLO11s mencapai mAP@0.5 ${id(YOLO.map50, 3)} dan mAP@0.5:0.95 ${id(YOLO.map, 3)}, dengan Precision ${id(YOLO.precision, 3)} dan Recall ${id(YOLO.recall, 3)}. Kelas Person paling mudah dikenali, sedangkan no_goggle paling sulit.`],
@@ -71,7 +71,7 @@ export const CONCLUSIONS = [
   ['Pengecekan kepatuhan', `Sebanyak ${YOLO.caught} dari ${VIOLATING} foto pelanggaran tertangkap (${pct(YOLO.caught, VIOLATING)}), dengan ${YOLO.falseAlarm} alarm palsu dari ${COMPLIANT} foto patuh. Sebagian besar yang lolos berisi pekerja yang sangat jauh.`],
   ['Rekomendasi', 'YOLO11s layak dipakai sebagai alat bantu pengawas untuk kamera yang cukup dekat dengan pekerja. Untuk kamera jauh, hasilnya belum bisa diandalkan. Keputusan akhir tetap pada petugas K3.'],
 ]
-const SCOPE = [
+export const SCOPE = [
   'Data latih dan uji berasal dari area konstruksi, gudang, dan bengkel. Model belum diuji dengan foto tambang yang sebenarnya.',
   'Sebagian gambar dataset adalah hasil generate, jadi hasil di lapangan bisa berbeda.',
   'Angka hasil uji dihitung per foto dan per objek. Pencocokan APD ke tiap pekerja di website belum diukur akurasinya.',
@@ -85,7 +85,7 @@ export const NEXT = [
   'Memilih ambang confidence dengan data validasi sesuai kebutuhan lapangan.',
   'Mengukur akurasi pengecekan per pekerja dan mencobanya pada video CCTV.',
 ]
-const SOURCES = [
+export const SOURCES = [
   ['Padilla, R., dkk. (2020). A survey on performance metrics for object-detection algorithms. Proceedings of IWSSIP, 237–242.', 'https://doi.org/10.1109/IWSSIP48289.2020.9145130'],
   ['Lin, T.-Y., dkk. (2014). Microsoft COCO: Common objects in context. Proceedings of ECCV, 740–755.', 'https://doi.org/10.1007/978-3-319-10602-1_48'],
   ['Ultralytics. (2026). Construction-PPE dataset. Lisensi CC BY 4.0.', 'https://docs.ultralytics.com/datasets/detect/construction-ppe/'],

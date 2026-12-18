@@ -11,7 +11,7 @@ export const CASES = [
 export const MAX_CASES = Math.max(...CASES.map((c) => c.n))
 
 const id = (v) => v.toLocaleString('id-ID')
-const REASONS = [
+export const REASONS = [
   ['1 kali proses', 'Sekali lihat langsung jadi', 'YOLO menentukan jenis dan letak objek dalam satu kali proses jaringan (Redmon dkk., 2016). Karena itu hasilnya cepat keluar.'],
   [id(YOLO.fps) + ' FPS', 'Sanggup mengikuti video', 'Lebih cepat dari video biasa (30 FPS). Diukur di GPU Tesla T4, jadi di perangkat lain angkanya berbeda.'],
   [id(YOLO.size) + ' MB', 'Ringan untuk di lapangan', 'YOLO11s adalah versi kecil dari YOLO11. Model berjalan langsung di browser, jadi foto pekerja tidak dikirim ke server.'],
@@ -27,7 +27,7 @@ export const EVIDENCE = [
   ['5 kali', 'Pengawasan berkaitan dengan kepatuhan', 'Pada penelitian yang sama, odds memakai APD 5 kali lebih tinggi di proyek yang diawasi (AOR 5,00).', 'Alemu dkk., 2020', 'https://doi.org/10.1186/s12889-020-08889-x'],
 ]
 // Jurnal yang memakai YOLO untuk APD.
-const PAPERS = [
+export const PAPERS = [
   ['Nath dkk., 2020', 'Automation in Construction', 'Konstruksi', 'YOLOv3 untuk memeriksa helm dan rompi secara langsung (real-time).', 'https://doi.org/10.1016/j.autcon.2020.103085'],
   ['Wang dkk., 2021', 'Sensors', 'Konstruksi', 'Menguji delapan model YOLO untuk helm, rompi, dan pekerja. Yang tercepat mencapai 52 FPS.', 'https://doi.org/10.3390/s21103478'],
   ['Chen dkk., 2023', 'Frontiers in Public Health', 'Pekerjaan di ketinggian', 'Menyebut pemeriksaan manual tidak efisien, lalu mengembangkan YOLOv5s untuk mendeteksi APD.', 'https://doi.org/10.3389/fpubh.2023.1225478'],
@@ -42,12 +42,12 @@ export const GOALS = [
   ['Menguji pengecekan kepatuhan', 'Mengevaluasi kemampuan YOLO11s dalam menandai gambar yang berisi pelanggaran APD.', 'Berapa banyak foto pelanggaran yang tertangkap, lolos, dan salah ditandai?'],
   ['Memberi rekomendasi', 'Memberikan rekomendasi penerapan YOLO11s sesuai kelebihan dan keterbatasannya di lapangan.', 'Di kondisi apa YOLO11s layak dipakai, dan apa batasnya?'],
 ]
-const BENEFITS = [
+export const BENEFITS = [
   ['#4ADE80', 'Bagi pengelola proyek dan petugas K3', 'Hasil penelitian dapat menjadi dasar pertimbangan memakai YOLO11s untuk sistem pemantauan APD otomatis.'],
   ['#FFC21A', 'Bagi peneliti', 'Tersedia hasil uji YOLO11s pada 12 kelas APD dengan protokol evaluasi yang dapat direproduksi.'],
   ['#7DB3FF', 'Bagi penulis', 'Penelitian ini menjadi sarana menerapkan materi computer vision pada permasalahan nyata.'],
 ]
-const SOURCES = [
+export const SOURCES = [
   ['Susanto, V. Y. (2025, 14 Januari). Menteri Ketenagakerjaan soroti tren peningkatan jumlah kecelakaan kerja. Kontan.co.id.', 'https://nasional.kontan.co.id/news/menteri-ketenagakerjaan-soroti-tren-peningkatan-jumlah-kecelakaan-kerja'],
   ['Republik Indonesia. (1970). Undang-Undang Nomor 1 Tahun 1970 tentang Keselamatan Kerja.'],
   ['Kementerian Tenaga Kerja dan Transmigrasi RI. (2010). Peraturan Menteri Nomor PER.08/MEN/VII/2010 tentang Alat Pelindung Diri.'],

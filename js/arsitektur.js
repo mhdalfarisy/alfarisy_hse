@@ -42,32 +42,32 @@ export const STAGES = [
 ]
 const INFERENCE = 2
 
-const RULES = [
+export const RULES = [
   ['#7DB3FF', 'Biru · Person', 'pekerja yang terdeteksi'],
   ['#4ADE80', 'Hijau · APD dipakai', 'helmet, vest, boots, gloves, goggles'],
   ['#F87171', 'Merah · Pelanggaran', 'no_helmet, no_vest, no_boots, no_gloves, no_goggle'],
 ]
-const GRIDS = [['80 × 80', 'stride 8', '6.400', 120, 12], ['40 × 40', 'stride 16', '1.600', 80, 16], ['20 × 20', 'stride 32', '400', 48, 16]]
-const LOGITS = [['no_helmet', '1,05', 74, '0,74', true], ['helmet', '−2,94', 5, '0,05'], ['goggles', '−3,48', 3, '0,03'], ['vest', '−4,60', 1, '0,01']]
-const DIMS = [
+export const GRIDS = [['80 × 80', 'stride 8', '6.400', 120, 12], ['40 × 40', 'stride 16', '1.600', 80, 16], ['20 × 20', 'stride 32', '400', 48, 16]]
+export const LOGITS = [['no_helmet', '1,05', 74, '0,74', true], ['helmet', '−2,94', 5, '0,05'], ['goggles', '−3,48', 3, '0,03'], ['vest', '−4,60', 1, '0,01']]
+export const DIMS = [
   ['#7DB3FF', '1', 'Batch', 'Jumlah gambar yang diproses sekaligus. Satu foto berarti 1.'],
   ['#4ADE80', '3', 'Channel warna', 'Merah (R), hijau (G), dan biru (B). Tiap warna jadi satu lapisan sendiri.'],
   ['#FFC21A', '640', 'Tinggi', 'Jumlah baris piksel setelah gambar disamakan ukurannya.'],
   ['#FFC21A', '640', 'Lebar', 'Jumlah kolom piksel. Model YOLO11s dilatih dengan ukuran ini.'],
 ]
-const TENSOR_STEPS = [
+export const TENSOR_STEPS = [
   ['Letterbox', 'Foto 1920×1080 diperkecil dengan skala 640 ÷ 1920 = 0,333 → 640×360, lalu diberi padding abu-abu 140 px di atas dan bawah → 640×640. Rasio tidak berubah, jadi pekerja tidak tampak gepeng.'],
   ['Pisah channel', 'Setiap piksel punya 3 angka 0–255. Contoh piksel rompi oranye: R 255, G 140, B 0.'],
   ['Normalisasi', 'Setiap angka dibagi 255 → R 1,00, G 0,55, B 0,00. Rentang 0–1 membuat perhitungan model lebih stabil.'],
   ['Susun ulang', 'Gambar biasa disimpan baris × kolom × warna (640×640×3). Model butuh warna dulu (3×640×640), lalu ditambah dimensi batch di depan → 1×3×640×640.'],
 ]
-const FILTER = [-1, 0, 1, -1, 0, 1, -1, 0, 1]
-const PATCHES = [
+export const FILTER = [-1, 0, 1, -1, 0, 1, -1, 0, 1]
+export const PATCHES = [
   { values: [10, 10, 200, 10, 10, 200, 10, 10, 200], note: 'Ada tepi vertikal kuat, misalnya pinggir rompi' },
   { values: Array(9).fill(120), note: 'Area polos, tidak ada tepi' },
 ].map((p) => ({ ...p, sum: p.values.reduce((s, v, i) => s + v * FILTER[i], 0) }))
 // Ukuran diperiksa langsung dari lapisan model yang dilatih (backbone lapisan 0, 1, 4, 6, 10).
-const MAPS = [
+export const MAPS = [
   ['640×640×3', 'Foto (piksel RGB)', '', 120, '#3A4652'],
   ['320×320×32', 'Tepi dan garis', '', 100, '#4A5662'],
   ['160×160×64', 'Sudut dan tekstur kain', '', 80, '#5E6C78'],
