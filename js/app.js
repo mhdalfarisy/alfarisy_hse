@@ -14,10 +14,10 @@ const PAGES = [
   { hash: '#home', label: 'Home', view: HomeView },
   { hash: '#teori', label: 'Teori YOLO', view: TheoryView },
   { hash: '#training', label: 'Data & Training', view: TrainingView },
-  { hash: '#deteksi', label: 'Deteksi', view: DetectView },
-  { hash: '#kamera', label: 'Kamera Langsung', view: CameraView },
   { hash: '#hasil', label: 'Hasil Uji', view: ResultsView },
   { hash: '#arsitektur', label: 'Arsitektur', view: ArchitectureView },
+  { hash: '#deteksi', label: 'Deteksi', view: DetectView },
+  { hash: '#kamera', label: 'Kamera Langsung', view: CameraView },
 ]
 const find = () => PAGES.find((p) => p.hash === location.hash) ?? PAGES[0]
 
