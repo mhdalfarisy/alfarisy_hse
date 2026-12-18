@@ -1,6 +1,6 @@
 // Kerangka halaman: kepala, menu, dan footer. Tiap menu adalah satu hash, jadi bisa dibagikan sebagai tautan.
 
-import { KeepAlive, createApp, nextTick, ref } from '../vendor/vue.js'
+import { KeepAlive, createApp, nextTick, onBeforeUnmount, onMounted, ref } from '../vendor/vue.js'
 import { ArchitectureView } from './arsitektur.js'
 import { Icon } from './components.js'
 import { DetectView } from './deteksi.js'
@@ -43,10 +43,22 @@ const App = {
       await nextTick()
       scrollTo(0, 0)
     })
-    return { PAGES, page, showing, present, stop, visit, views: Object.fromEntries(PAGES.map((p) => [p.hash, p.view])) }
+    // Kepala halaman menempel di atas saat di-scroll. Bagian nama ikut tergulung, jadi yang terkunci hanya
+    // baris menu. --lift = jarak dari atas kepala halaman sampai menu, dihitung ulang setiap ukurannya berubah.
+    const header = ref(null)
+    let watcher = null
+    onMounted(() => {
+      const top = header.value, nav = top.querySelector('nav')
+      const measure = () => top.style.setProperty('--lift', Math.max(0, nav.getBoundingClientRect().top - top.getBoundingClientRect().top - 8) + 'px')
+      watcher = new ResizeObserver(measure)
+      watcher.observe(top)
+      measure()
+    })
+    onBeforeUnmount(() => watcher?.disconnect())
+    return { PAGES, page, showing, present, stop, visit, header, views: Object.fromEntries(PAGES.map((p) => [p.hash, p.view])) }
   },
   template: `
-    <header class="top"><div class="wrap">
+    <header ref="header" class="top"><div class="wrap">
       <a class="brand" href="#home"><span><icon name="pick"/></span><b>Muhammad Al farisy - 251012000019 <em>(S-2 Magister Teknik Informatika Universitas Pamulang)</em><small>Deteksi APD · Area Pertambangan</small></b></a>
       <div class="top__end"><nav aria-label="Menu utama"><a v-for="p in PAGES" :key="p.hash" :href="p.hash" :aria-current="p.hash === page ? 'page' : null">{{ p.label }}</a></nav>
         <button type="button" class="btn btn--deck" @click="present" title="Buka slide presentasi layar penuh"><icon name="play"/>Presentasi</button></div>

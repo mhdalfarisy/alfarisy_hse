@@ -40,7 +40,7 @@ mark { background: none; color: var(--yellow-2); }
 .note-mono { font: 500 12px var(--mono); color: var(--faint); }
 
 /* Kepala dan footer */
-.top { border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: calc(-1 * var(--lift, 0px)); z-index: 20; border-bottom: 1px solid var(--line); background: rgb(15 20 25 / .94); backdrop-filter: blur(8px); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
 .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
 .brand > span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--yellow); color: var(--page); }
@@ -564,7 +564,7 @@ pre sup { font-size: 10px; line-height: 0; }
   .top__end { width: 100%; }
   .top nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 2px; }
   .top nav a { justify-content: center; padding: 0 6px; font-size: 13px; }
-  .btn--deck { flex: 1 0 100%; min-height: 44px; }
+  .btn--deck { flex: 1 0 100%; order: -1; min-height: 44px; }
   .hero { padding: 24px 20px; }
   .hero > svg { width: 100%; }
   .split, .halves, .models, .tensor, .background { grid-template-columns: minmax(0, 1fr); }

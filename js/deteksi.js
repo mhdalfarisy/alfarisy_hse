@@ -188,7 +188,10 @@ export const DetectView = {
       }
     }
     function showPanel() {
-      const top = panel.value.getBoundingClientRect().top + scrollY - 16
+      // Kurangi tinggi menu yang menempel di atas, supaya panel tidak tertutup.
+      const menu = document.querySelector('.top')
+      const covered = menu ? menu.offsetHeight - (parseFloat(menu.style.getPropertyValue('--lift')) || 0) : 0
+      const top = panel.value.getBoundingClientRect().top + scrollY - covered - 16
       scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     }
     function pick(blob, name) {
