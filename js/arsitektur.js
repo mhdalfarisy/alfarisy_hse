@@ -2,7 +2,7 @@
 
 import { computed, ref } from '../vendor/vue.js'
 
-const STAGES = [
+export const STAGES = [
   { title: '1 · Input gambar', short: 'Unggah foto, kamera, atau tempel dari clipboard',
     text: 'Mengambil gambar dari sumber yang dipilih pengguna dan menyiapkannya untuk diproses.',
     steps: ['Pilih sumber: unggah, kamera, atau tempel', 'Periksa file bisa dibuka sebagai gambar', 'Gambar dibaca ke kanvas browser', 'Sisi terpanjang dibatasi 1920 piksel'],

@@ -27,7 +27,7 @@ const FORMULAS = [
 ]
 
 // Porsi objek yang ditemukan menurut ukurannya pada gambar 640 piksel: [ukuran, ditemukan, jumlah]
-const SIZES = [
+export const SIZES = [
   { title: 'Semua objek', color: '#C98F00', rows: [['< 8', 72, 315], ['8–16', 256, 461], ['16–32', 514, 598], ['32–64', 783, 820], ['≥ 64', 748, 767]] },
   { title: 'Hanya pelanggaran', color: '#EF4444', rows: [['< 8', 17, 135], ['8–16', 65, 156], ['16–32', 141, 180], ['32–64', 156, 180], ['≥ 64', 119, 121]] },
 ]
@@ -55,7 +55,7 @@ const ROWS = MATRIX.map((cells, r) => {
     style: n && r < 12 ? { background: `color-mix(in srgb, #C98F00 ${Math.round(12 + n / sum * 88)}%, transparent)`, color: n / sum > 0.75 ? '#0F1419' : null } : null })) }
 })
 
-const MISTAKES = [
+export const MISTAKES = [
   ['lolos-jauh', 'Lolos: pekerja terlalu jauh', 'Pelanggaran terbesar di foto ini hanya sekitar 6 piksel pada gambar 640 piksel.'],
   ['lolos-kabut', 'Lolos: berkabut dan saling menutupi', 'Pekerja tanpa rompi tertutup pekerja lain dan balok kayu.'],
   ['alarm-tangan', 'Salah alarm: warna mirip kulit', 'Sarung tangan oranye dikira tangan tanpa sarung (confidence 0,55).'],
@@ -65,7 +65,7 @@ const MISTAKES = [
 // [ambang, tertangkap, alarm palsu, precision objek, recall objek]
 const THRESHOLDS = [[0.05, 164, 5, 0.618, 0.835], [0.10, 160, 3, 0.715, 0.828], [0.15, 156, 3, 0.779, 0.820], [0.25, 153, 2, 0.853, 0.801], [0.40, 148, 2, 0.911, 0.769], [0.50, 148, 1, 0.936, 0.748], [0.70, 130, 0, 0.970, 0.684]]
 
-const CONCLUSIONS = [
+export const CONCLUSIONS = [
   ['Akurasi', `YOLO11s mencapai mAP@0.5 ${id(YOLO.map50, 3)} dan mAP@0.5:0.95 ${id(YOLO.map, 3)}, dengan Precision ${id(YOLO.precision, 3)} dan Recall ${id(YOLO.recall, 3)}. Kelas Person paling mudah dikenali, sedangkan no_goggle paling sulit.`],
   ['Efisiensi', `Dengan ${id(YOLO.params, 1)} juta parameter dan ukuran ${id(YOLO.size, 1)} MB, model memproses satu foto dalam ${id(YOLO.ms, 1)} ms di GPU Tesla T4, atau sekitar ${id(YOLO.fps)} FPS. Ini di atas 30 FPS, jadi sanggup mengikuti video.`],
   ['Pengecekan kepatuhan', `Sebanyak ${YOLO.caught} dari ${VIOLATING} foto pelanggaran tertangkap (${pct(YOLO.caught, VIOLATING)}), dengan ${YOLO.falseAlarm} alarm palsu dari ${COMPLIANT} foto patuh. Sebagian besar yang lolos berisi pekerja yang sangat jauh.`],
@@ -78,7 +78,7 @@ const SCOPE = [
   'Training dijalankan satu kali dengan satu seed, jadi variasi hasilnya belum diketahui.',
   'Kecepatan diukur di GPU Tesla T4. Di laptop atau HP hasilnya bisa jauh lebih lambat.',
 ]
-const NEXT = [
+export const NEXT = [
   'Menambah foto dari area tambang di Indonesia, terutama untuk kelas no_goggle dan pekerja yang jauh.',
   'Menaikkan ukuran gambar masukan atau memotong foto menjadi beberapa bagian (tiling) supaya objek kecil lebih terlihat.',
   'Mengulang training dengan beberapa seed untuk melihat seberapa stabil hasilnya.',

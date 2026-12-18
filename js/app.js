@@ -7,6 +7,7 @@ import { DetectView } from './deteksi.js'
 import { ResultsView } from './hasiluji.js'
 import { HomeView } from './home.js'
 import { CameraView } from './kamera.js'
+import { SlideShow } from './presentasi.js'
 import { TheoryView } from './teori.js'
 import { TrainingView } from './training.js'
 
@@ -22,21 +23,28 @@ const PAGES = [
 const find = () => PAGES.find((p) => p.hash === location.hash) ?? PAGES[0]
 
 const App = {
-  components: { Icon, KeepAlive },
+  components: { Icon, KeepAlive, SlideShow },
   setup() {
     const page = ref(find().hash)
+    const showing = ref(false)
+    let opener = null
+    const present = (e) => { opener = e.currentTarget; showing.value = true }
+    const stop = () => { showing.value = false; nextTick(() => opener?.focus()) }
+    const visit = (hash) => { if (location.hash === hash) scrollTo(0, 0); else location.hash = hash }
     addEventListener('hashchange', async () => {
       page.value = find().hash
       await nextTick()
       scrollTo(0, 0)
     })
-    return { PAGES, page, views: Object.fromEntries(PAGES.map((p) => [p.hash, p.view])) }
+    return { PAGES, page, showing, present, stop, visit, views: Object.fromEntries(PAGES.map((p) => [p.hash, p.view])) }
   },
   template: `
     <header class="top"><div class="wrap">
       <a class="brand" href="#home"><span><icon name="pick"/></span><b>Muhammad Al farisy - 251012000019 <em>(S-2 Magister Teknik Informatika Universitas Pamulang)</em><small>Deteksi APD · Area Pertambangan</small></b></a>
-      <nav aria-label="Menu utama"><a v-for="p in PAGES" :key="p.hash" :href="p.hash" :aria-current="p.hash === page ? 'page' : null">{{ p.label }}</a></nav>
+      <div class="top__end"><nav aria-label="Menu utama"><a v-for="p in PAGES" :key="p.hash" :href="p.hash" :aria-current="p.hash === page ? 'page' : null">{{ p.label }}</a></nav>
+        <button type="button" class="btn btn--deck" @click="present" title="Buka slide presentasi layar penuh"><icon name="play"/>Presentasi</button></div>
     </div></header>
+    <slide-show v-if="showing" @close="stop" @go="visit"/>
     <main class="wrap">
       <keep-alive><component :is="views[page]" :key="page"/></keep-alive>
       <footer><span>© 2026 Muhammad Al farisy · S-2 Magister Teknik Informatika Universitas Pamulang</span><span>Model berjalan di browser Anda. Hasil deteksi adalah alat bantu, bukan pengganti inspeksi K3 tambang oleh pengawas.</span></footer>

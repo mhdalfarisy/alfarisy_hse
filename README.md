@@ -19,6 +19,8 @@ Hijau = APD dipakai, merah = pelanggaran, biru = pekerja.
 
 Urutan menu mengikuti bab laporan: pendahuluan, teori, metodologi, hasil, lalu implementasi website.
 
+Tombol **Presentasi** di kepala halaman membuka 16 slide layar penuh dengan urutan yang sama (`js/presentasi.js`). Angka di slide diambil dari halaman lain, jadi selalu sama dengan isi website. Kontrol: panah kiri dan kanan, spasi, Page Up dan Page Down (cocok untuk clicker), Home dan End, F untuk layar penuh, Esc untuk keluar. Slide Demo punya tombol yang langsung membuka halaman Deteksi dan Kamera Langsung.
+
 Zona kerja (pit, jalan hauling, workshop, crusher) hanya label untuk hasil dan log. Zona tidak mengubah cara model mendeteksi.
 
 ## Cara kerja

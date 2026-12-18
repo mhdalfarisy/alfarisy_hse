@@ -3,12 +3,12 @@
 import { Hero } from './components.js'
 import { COMPLIANT, VIOLATING, YOLO } from './metrics.js'
 
-const CASES = [
+export const CASES = [
   { year: '2022', n: 298137 },
   { year: '2023', n: 370747 },
   { year: '2024', n: 356383, note: 'Jan–Okt' },
 ].map((c) => ({ ...c, text: c.n.toLocaleString('id-ID') }))
-const MAX_CASES = Math.max(...CASES.map((c) => c.n))
+export const MAX_CASES = Math.max(...CASES.map((c) => c.n))
 
 const id = (v) => v.toLocaleString('id-ID')
 const REASONS = [
@@ -21,7 +21,7 @@ const REASONS = [
 ]
 
 // Bukti dari jurnal K3: mengapa APD dan pengawasannya penting.
-const EVIDENCE = [
+export const EVIDENCE = [
   ['58%', 'Helm berkaitan dengan cedera lebih sedikit', 'Dari 1.298 korban jatuh saat bekerja, pemakai helm punya odds cedera dalam kepala 58% lebih rendah (AOR 0,42). Angka kematiannya tidak berbeda signifikan.', 'Kim dkk., 2016', 'https://doi.org/10.3390/ijerph13111063'],
   ['38%', 'Banyak pekerja tidak memakai APD', 'Dari 206 pekerja konstruksi di Addis Ababa, Ethiopia, hanya 38% yang memakai minimal satu APD.', 'Alemu dkk., 2020', 'https://doi.org/10.1186/s12889-020-08889-x'],
   ['5 kali', 'Pengawasan berkaitan dengan kepatuhan', 'Pada penelitian yang sama, odds memakai APD 5 kali lebih tinggi di proyek yang diawasi (AOR 5,00).', 'Alemu dkk., 2020', 'https://doi.org/10.1186/s12889-020-08889-x'],
@@ -36,7 +36,7 @@ const PAPERS = [
 ]
 
 // [tujuan, penjelasan, rumusan masalah]
-const GOALS = [
+export const GOALS = [
   ['Mengukur akurasi', 'Mengukur akurasi YOLO11s dalam mendeteksi APD dengan metrik standar COCO (mAP), Precision, Recall, dan F1.', 'Seberapa akurat YOLO11s mengenali APD dan pelanggarannya?'],
   ['Mengukur efisiensi', 'Mengukur efisiensi komputasi YOLO11s: jumlah parameter, GFLOPs, ukuran file, latensi, dan FPS.', 'Apakah YOLO11s cukup ringan dan cepat untuk pemantauan langsung?'],
   ['Menguji pengecekan kepatuhan', 'Mengevaluasi kemampuan YOLO11s dalam menandai gambar yang berisi pelanggaran APD.', 'Berapa banyak foto pelanggaran yang tertangkap, lolos, dan salah ditandai?'],

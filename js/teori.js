@@ -4,7 +4,7 @@ import { computed, ref } from '../vendor/vue.js'
 import { Hero } from './components.js'
 import { YOLO } from './metrics.js'
 
-const CONCEPT = [
+export const CONCEPT = [
   ['Bagi gambar jadi sel', 'Gambar dilihat sebagai kisi-kisi. Tiap sel bertugas menebak objek yang pusatnya jatuh di sel itu.'],
   ['Tebak kotak dan kelas', 'Tiap sel langsung menebak letak kotak dan peluang tiap kelas, semuanya dalam satu kali proses jaringan.'],
   ['Saring yang ragu', 'Tebakan dengan skor di bawah confidence threshold dibuang.'],
@@ -26,7 +26,7 @@ const HISTORY = [
 
 // Susunan layer dan jumlah parameter dibaca langsung dari best.pt hasil training.
 // [tipe, masukan dari, ukuran keluaran, parameter, peran]
-const LAYERS = [
+export const LAYERS = [
   ['Conv', 'Gambar', '320×320×32', 928, 'Menangkap pola paling sederhana, seperti tepi dan garis, sambil memperkecil gambar menjadi setengahnya.'],
   ['Conv', '0', '160×160×64', 18560, 'Memperkecil peta fitur lagi dan menggabungkan tepi menjadi sudut dan tekstur.'],
   ['C3k2', '1', '160×160×128', 26080, 'Mengolah pola dasar tanpa mengubah ukuran peta fitur.'],
@@ -52,10 +52,10 @@ const LAYERS = [
   ['C3k2', '21', '20×20×512', 1511424, 'Fitur akhir untuk objek besar, misalnya pekerja yang dekat kamera. Dikirim ke Head.'],
   ['Detect', '16, 19, dan 22', '8.400 × 16', 824052, 'Menebak kotak dan kelas di ketiga skala, lalu menggabungkannya menjadi 8.400 kandidat.'],
 ].map(([type, from, out, params, role], id) => ({ id, type, from, out, params, role, part: id < 11 ? 0 : id < 23 ? 1 : 2 }))
-const TOTAL = LAYERS.reduce((sum, l) => sum + l.params, 0)
+export const TOTAL = LAYERS.reduce((sum, l) => sum + l.params, 0)
 const num = (v) => v.toLocaleString('id-ID')
 
-const PARTS = [
+export const PARTS = [
   ['Backbone', '#7DB3FF', 'Layer 0–10', 'Mengekstrak fitur', 'Mengubah piksel menjadi peta fitur. Makin dalam, petanya makin kecil tetapi maknanya makin kaya.'],
   ['Neck', '#FFC21A', 'Layer 11–22', 'Menggabungkan skala', 'Jalur FPN membawa konteks ke peta yang detail, lalu jalur PAN membawa detail letak kembali ke peta yang dalam.'],
   ['Head', '#4ADE80', 'Layer 23', 'Menebak hasil', 'Cabang kotak dan cabang kelas bekerja terpisah, dan langsung menebak tanpa anchor.'],

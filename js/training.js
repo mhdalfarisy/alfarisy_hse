@@ -20,12 +20,12 @@ const PHOTOS = [
   ['data-2', 'Banyak pelanggaran', 'Satu pekerja tanpa helm, kacamata, rompi, sarung tangan, dan sepatu keselamatan.'],
   ['data-3', 'Jauh', 'Pekerja tampak kecil, sehingga APD-nya jauh lebih sulit dilihat.'],
 ]
-const SPLITS = [
+export const SPLITS = [
   ['680', 'Data latih', '#FFC21A', 'Dipakai model untuk belajar. Ini 85% dari 800 foto latih bawaan dataset.'],
   ['120', 'Data validasi', '#7DB3FF', 'Dipakai selama training untuk memilih bobot terbaik. Ini 15% sisanya, dipilih acak dengan seed 42.'],
   ['200', 'Data uji', '#4ADE80', 'Hanya dipakai di akhir. Model tidak pernah melihat foto ini saat training.'],
 ]
-const SETTINGS = [
+export const SETTINGS = [
   ['Bobot awal', 'yolo11s.pt (COCO)', 'Model tidak mulai dari nol. Bobot yang sudah mengenal objek umum dilatih lagi untuk APD (transfer learning).'],
   ['Ukuran gambar', '640 × 640', 'Semua foto disamakan ukurannya sebelum masuk model.'],
   ['Epoch', '50', 'Model mempelajari seluruh 680 foto latih sebanyak 50 putaran.'],
@@ -42,7 +42,7 @@ const AUGMENTS = [
   ['Warna dan terang', 'Rona ±1,5%, kejenuhan ±70%, kecerahan ±40%, meniru perbedaan cahaya di lapangan.'],
 ]
 
-const CURVES = [
+export const CURVES = [
   { title: 'Akurasi pada data validasi', note: 'Makin tinggi makin baik', min: 0.3, max: 0.9, ticks: [0.3, 0.5, 0.7, 0.9],
     text: 'Naik cepat pada 10 epoch pertama, lalu melandai. Nilai terbaik mAP@0.5:0.95 adalah 0,608 pada epoch 50, dan bobot epoch itulah yang dipakai di website.',
     series: [
